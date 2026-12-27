@@ -52,11 +52,16 @@ Use any Picture, Video, Shared Texture, or rendered Media channel as an input.
 | Ember Draw | | | | Paint glowing strokes that cool, curl, and drift |
 | Footfall Ripples | Silhouette Input | | | Changes in the silhouette send waves through a simulated water surface |
 | Motion Matte | Camera Image | Optional Clean Plate | | Extract a soft white-on-transparent foreground matte from a fixed camera |
+| Optical Flow Fluid | Optional Motion Source | | | Motion drives fluid ink, emitted particles, and permanent tracers |
 | Orbit Memory | Source Image | Optional Flow Map | | Persistent rotation, zoom and advection. Try Stripe Loom as the source and Drift Clouds as the map. |
 
 For **Echo Trails** and **Orbit Memory**, adjust **Half Life** to change how long history lasts.
 To reset the stored image, enable **Clear History** for a rendered frame and turn it off again.
 Raise **Luma Gate** on Echo Trails to isolate streaks from a bright moving subject over a dark background.
+
+For **Optical Flow Fluid**, bind a webcam, video, or animated Media to **Optical Flow / Motion
+Source**. The built-in animated source runs when the slot is empty. **Preview / Index**
+selects the combined output (0), source (1), optical flow (2), or particles and tracers (3).
 
 For generators with a **Phase** control, set **Motion / Speed** to zero to hold the pattern.
 Adjust **Phase** to choose a still or animate it from the timeline.
