@@ -17,7 +17,7 @@ Use any Picture, Video, Shared Texture, or rendered Media channel as an input.
 | Patterns | Halftone Signal | Monochrome dot-screen waves with an inverted disc |
 | Patterns | Ink Interference | Black-and-white curved-line interference and crosshatching |
 | Patterns | Iso Kinetics | Isometric tiles with traveling face insets |
-| Patterns | Orbit Etude | Satellites travel along elliptical tracks around an interactive center |
+| Patterns | Orbit Etude | Pull, repel, and reshape a constellation of elliptical orbits |
 | Patterns | Orbit Rings | Expanding or contracting concentric bands |
 | Patterns | Palette Sweep | A rotating three-color gradient |
 | Patterns | Prism Shards | Faceted glass bends around a movable light |
@@ -106,6 +106,12 @@ hold **Shift** for larger steps, or press **Home** to center it.
 The host updates **Interaction / Pointer Position** while you drag and records the drag as
 one undoable edit. You can also set or animate that Point2D parameter in the Inspector.
 In Ember Draw, enable **Clear Drawing** for a rendered frame and turn it off to start fresh.
+
+In **Orbit Etude**, left drag or touch pulls nearby tracks and satellites into a glowing
+gravity well. Middle drag pushes them away. Right drag rotates the whole system
+horizontally and opens or closes the fan vertically. Use right together with left or
+middle to combine the effects. The orbits ease back after release, and the last
+pointer position gently steers the resting fan.
 
 Analytic integer counts such as **Crosswires**, **Petals**, **Sides**, and **Plexus Rows**
 have no authored maximum. Very dense patterns filter toward their average where the
