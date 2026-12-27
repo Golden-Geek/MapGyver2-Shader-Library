@@ -3,7 +3,7 @@
   "CREDIT": "Golden Geek",
   "LABEL": "Noise Field",
   "CATEGORIES": ["Organic"],
-  "DESCRIPTION": "Opaque grayscale fractal noise for shader inputs and masks. Tune scale, detail, and distortion, or enable animation and a three-color palette.",
+  "DESCRIPTION": "Slowly evolving, opaque grayscale fractal noise for shader inputs and masks. Tune its scale, detail, motion, and distortion, or switch to a three-color palette.",
   "INPUTS": [
     {"NAME":"scale","LABEL":"Pattern/Scale","TYPE":"float","DEFAULT":8,"MIN":0.5,"MAX":240},
     {"NAME":"stretch","LABEL":"Pattern/Horizontal Stretch","TYPE":"float","DEFAULT":1,"MIN":0.2,"MAX":8},
@@ -15,10 +15,10 @@
     {"NAME":"fold","LABEL":"Detail/Fold","TYPE":"float","DEFAULT":0,"MIN":-1,"MAX":1},
     {"NAME":"warpAmount","LABEL":"Detail/Distortion","TYPE":"float","DEFAULT":0,"MIN":0,"MAX":8},
     {"NAME":"warpScale","LABEL":"Detail/Distortion Scale","TYPE":"float","DEFAULT":0.7,"MIN":0.1,"MAX":4},
-    {"NAME":"animate","LABEL":"Motion/Animate","TYPE":"bool","DEFAULT":false},
+    {"NAME":"animate","LABEL":"Motion/Animate","TYPE":"bool","DEFAULT":true},
     {"NAME":"speed","LABEL":"Motion/Speed","TYPE":"float","DEFAULT":1,"MIN":-4,"MAX":4},
-    {"NAME":"drift","LABEL":"Motion/Drift","TYPE":"point2D","DEFAULT":[0.035,0.016],"MIN":[-1,-1],"MAX":[1,1]},
-    {"NAME":"evolution","LABEL":"Motion/Evolution","TYPE":"float","DEFAULT":0.32,"MIN":0,"MAX":4},
+    {"NAME":"drift","LABEL":"Motion/Drift","TYPE":"point2D","DEFAULT":[0,0],"MIN":[-1,-1],"MAX":[1,1]},
+    {"NAME":"evolution","LABEL":"Motion/Evolution","TYPE":"float","DEFAULT":0.5,"MIN":0,"MAX":4},
     {"NAME":"phase","LABEL":"Motion/Phase","TYPE":"float","DEFAULT":0.6,"MIN":-60,"MAX":60},
     {"NAME":"monochrome","LABEL":"Color/Monochrome","TYPE":"bool","DEFAULT":true},
     {"NAME":"contrast","LABEL":"Color/Contrast","TYPE":"float","DEFAULT":2.2,"MIN":0,"MAX":8},
@@ -35,24 +35,43 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Golden Geek
 
-float latticeValue(vec3 cell) {
+float latticeHash(vec3 cell) {
     vec3 n = fract(mod(cell, 1024.0) * vec3(0.1031, 0.11369, 0.13787));
     n += dot(n, n.yzx + 19.19);
     return fract((n.x + n.y) * n.z);
 }
 
-float valueNoise(vec3 position) {
-    vec3 cell = floor(position);
-    vec3 f = fract(position);
-    // Quintic interpolation keeps motion smooth across lattice boundaries.
-    vec3 w = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
-    float lower = mix(
-        mix(latticeValue(cell), latticeValue(cell + vec3(1, 0, 0)), w.x),
-        mix(latticeValue(cell + vec3(0, 1, 0)), latticeValue(cell + vec3(1, 1, 0)), w.x), w.y);
-    float upper = mix(
-        mix(latticeValue(cell + vec3(0, 0, 1)), latticeValue(cell + vec3(1, 0, 1)), w.x),
-        mix(latticeValue(cell + vec3(0, 1, 1)), latticeValue(cell + vec3(1, 1, 1)), w.x), w.y);
-    return mix(lower, upper, w.z);
+float simplexCorner(vec3 vertex, vec3 delta) {
+    // Choose one of twelve gradients along the cube's face diagonals.
+    float index = floor(latticeHash(vertex) * 12.0);
+    vec2 signs = 2.0 * mod(vec2(index, floor(index * 0.5)), 2.0) - 1.0;
+    vec2 components = index < 4.0 ? delta.yz : (index < 8.0 ? delta.zx : delta.xy);
+    // The radial kernel and its derivatives vanish at the edge of its support.
+    float weight = max(0.5 - dot(delta, delta), 0.0);
+    weight *= weight;
+    return weight * weight * dot(signs, components);
+}
+
+float simplexNoise(vec3 position) {
+    // Tilt the 3D lattice so the image plane is oblique to its faces as Phase advances.
+    const mat3 basis = mat3(vec3(0.8, 0.6, 0.0), vec3(-0.36, 0.48, 0.8), vec3(0.48, -0.64, 0.6));
+    const vec3 ones = vec3(1.0);
+    vec3 p = basis * (0.8 * position);
+    vec3 cell = floor(p + dot(p, ones) / 3.0);
+    vec3 origin = p - cell + dot(cell, ones) / 6.0;
+
+    // Rank the coordinates to find the two intermediate vertices of the containing simplex.
+    float xy = step(origin.y, origin.x);
+    float xz = step(origin.z, origin.x);
+    float yz = step(origin.z, origin.y);
+    vec3 rank = vec3(xy + xz, 1.0 - xy + yz, 2.0 - xz - yz);
+    vec3 first = step(vec3(2.0), rank);
+    vec3 second = step(ones, rank);
+    float value = simplexCorner(cell, origin)
+                + simplexCorner(cell + first, origin - first + 1.0 / 6.0)
+                + simplexCorner(cell + second, origin - second + 1.0 / 3.0)
+                + simplexCorner(cell + ones, origin - 0.5);
+    return clamp(0.5 + 42.0 * value, 0.0, 1.0);
 }
 
 float fractalNoise(vec3 position, float footprint) {
@@ -66,7 +85,7 @@ float fractalNoise(vec3 position, float footprint) {
         float visibility = 1.0 - smoothstep(0.32, 0.9, footprint);
         float sampleValue = 0.5;
         if (visibility > 0.0) {
-            float value = valueNoise(position);
+            float value = simplexNoise(position);
             float billow = clamp(0.5 + (abs(2.0 * value - 1.0) - 0.31) * 1.5, 0.0, 1.0);
             float shaped = mix(value, fold < 0.0 ? billow : 1.0 - billow, abs(fold));
             sampleValue = mix(0.5, shaped, visibility);
@@ -96,8 +115,8 @@ void main() {
     float warpStrength = warpAmount * (1.0 - smoothstep(0.32, 0.9, baseFootprint * warpScale));
     if (warpStrength > 0.0) {
         vec3 q = vec3(p * warpScale + offset.xy, z);
-        vec2 warp = vec2(valueNoise(q + vec3(31.7, 0.0, 2.4)),
-                         valueNoise(q + vec3(0.0, 47.3, 5.2)));
+        vec2 warp = vec2(simplexNoise(q + vec3(31.7, 0.0, 2.4)),
+                         simplexNoise(q + vec3(0.0, 47.3, 5.2)));
         p += (warp - 0.5) * warpStrength;
     }
     float footprint = max(length(dFdx(p)), length(dFdy(p)));

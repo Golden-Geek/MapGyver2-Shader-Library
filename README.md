@@ -68,16 +68,18 @@ selects the combined output (0), source (1), optical flow (2), or particles and 
 For generators with a **Phase** control, set **Motion / Speed** to zero to hold the pattern.
 Adjust **Phase** to choose a still or animate it from the timeline.
 
-**Noise Field** starts with five layers of still, opaque grayscale noise. Bind it under
-**Textures** on another shader and sample the RGB channels for a mask or modulation map.
+**Noise Field** starts with five layers of opaque grayscale simplex noise that slowly evolves
+in place. Bind it under **Textures** on another shader and sample the RGB channels for a mask
+or modulation map.
 Increase **Pattern / Scale** for finer grain. Use **Detail / Octaves** and **Persistence**
 to adjust the finer layers, and **Distortion** to bend the pattern. **Fold** blends from
 smooth noise at zero toward billows at −1 or ridges at +1. Pick a **Seed** to change the
 layout and drag in the Shader Editor to pan it.
 
-Enable **Motion / Animate** to let **Drift** translate the pattern and **Evolution** morph
-it in place. Drift is measured in canvas heights per second at **Speed** 1. Scrub **Phase**
-to choose a still. Turn off **Color / Monochrome** to use the **Shadows**, **Midtones**,
+By default, **Motion / Evolution** is 0.5 and **Drift** is zero. Evolution morphs the pattern
+through a continuous 3D noise field. Drift translates it in canvas heights per second at
+**Speed** 1. Disable **Animate** and scrub **Phase** to choose a still.
+Turn off **Color / Monochrome** to use the **Shadows**, **Midtones**,
 and **Highlights** colors, including alpha. **Palette Midpoint** positions the midtone.
 
 For **Contour Plexus**, bind **Textures → Optional Influence Map** to any Media or specific
