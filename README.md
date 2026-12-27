@@ -23,15 +23,15 @@ Use any Picture, Video, Shared Texture, or rendered Media channel as an input.
 | Patterns | Prism Shards | Faceted glass bends around a movable light |
 | Patterns | Prism Tiles | Triangles with independently cycling colors |
 | Patterns | Prism Vault | A polygon tunnel with beveled ribs and twisting light rails |
-| Patterns | Ribbon Terrain | Perspective ridges and crosswires with two-tone glow |
+| Patterns | Ribbon Terrain | Wireframe hills, a central road, a striped sunset, and a steerable camera |
 | Patterns | Spectral Bloom | Twisting neon petals and nested bands |
 | Patterns | Stripe Loom | Traveling adjustable stripes, also usable as an alpha mask |
 | Patterns | Velvet Magnets | Magnetic threads weave around two movable poles |
 | Organic | Caustic Weave | Intersecting refracted light filaments |
 | Organic | Contour Flow | Moving topographic lines and a tinted underlay |
-| Organic | Contour Plexus | A drifting network with optional texture influence |
+| Organic | Contour Plexus | A noisy, steerable network with optional texture influence |
 | Organic | Drift Clouds | Soft layered noise with variable detail and contrast |
-| Organic | Liquid Alloy | Polished metaballs that merge, with optional transparent surroundings |
+| Organic | Liquid Alloy | Steer merging metallic drops and shape their orbit, film, and reflections |
 | Organic | Mycelium Run | An organic worm tunnel with bending folds and luminous veins |
 | Organic | Ripple Glass | Two interactive wave sources refract the liquid surface |
 | Organic | Vortex Dye | Moving eddies that stretch dye into marbled filaments |
@@ -70,6 +70,17 @@ For **Contour Plexus**, bind **Textures → Optional Influence Map** to any Medi
 Channel. **Luma Influence** uses bright areas to reveal the network, **Node Deflection** moves
 points using the same luminance, and **Color Influence** blends the texture's color into the light.
 Transparent areas have no influence. With the slot empty, the plexus runs on its own.
+Raise **Scatter** to loosen the regular network. Use **Noise / Turbulence**, **Frequency**,
+and **Speed** to bend and animate the field independently of its density.
+
+In **Ribbon Terrain**, use **Camera** for yaw, pitch, roll, height, lateral and forward
+position, and focal length. Adjust **Road** for the center route, curves, and dashed
+markings. **Depth of Field** controls the focus distance and how much the lines soften
+in front of and behind that distance.
+
+In **Liquid Alloy**, try increasing **Drops / Count**, lowering **Size**, and raising
+**Motion / Turbulence** for a dispersed swarm. **Film / Bands** and **Thickness** shape the
+iridescence. **Surface / Micro Ripples** breaks up the reflected light.
 
 ### Webcam and depth silhouettes
 
@@ -88,12 +99,19 @@ ignored. A white subject on black works with the defaults.
 
 ### Mouse and touch
 
-Open the **Shader Editor** for Mycelium Run, Ripple Glass, Velvet Magnets, Prism Shards,
-Orbit Etude, or Ember Draw. Drag on the image to steer. With the canvas focused, use the
-arrow keys to move the point, hold **Shift** for larger steps, or press **Home** to center it.
+Open the **Shader Editor** for any generator or for Contour Plexus and drag on the image.
+Depending on the shader, the canvas steers a camera, moves a wave or light source, or
+repositions the pattern. With the canvas focused, use the arrow keys to move the point,
+hold **Shift** for larger steps, or press **Home** to center it.
 The host updates **Interaction / Pointer Position** while you drag and records the drag as
 one undoable edit. You can also set or animate that Point2D parameter in the Inspector.
 In Ember Draw, enable **Clear Drawing** for a rendered frame and turn it off to start fresh.
+
+Analytic integer counts such as **Crosswires**, **Petals**, **Sides**, and **Plexus Rows**
+have no authored maximum. Very dense patterns filter toward their average where the
+output cannot resolve individual marks. Per-pixel loops stay bounded at 96 Ribbon ridges,
+48 Liquid Alloy droplets, 48 Orbit Etude rings, 24 Vortex Dye eddies, and 24 Wave Tank
+emitters.
 
 The collection takes cues from the categories in [MadMapper's factory materials and generators](https://madmapper.com/files/01-Introduction%20to%20the%20User%20Interface.pdf#page=5).
 Ribbon Terrain takes inspiration from the [Line Scape generator in Resolume](https://resolume.com/support/en/6/sources).

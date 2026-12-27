@@ -4,7 +4,7 @@
   "DESCRIPTION":"Steer the point that holds a constellation of elliptical orbits, traveling satellites, and etched tracks.",
   "INPUTS":[
     {"NAME":"pointerPosition","LABEL":"Interaction/Pointer Position","TYPE":"point2D","DEFAULT":[0.48,0.54],"MIN":[0,0],"MAX":[1,1]},
-    {"NAME":"rings","LABEL":"Orbits/Count","TYPE":"long","DEFAULT":8,"MIN":2,"MAX":16},
+    {"NAME":"rings","LABEL":"Orbits/Count","TYPE":"long","DEFAULT":8,"MIN":2,"MAX":48},
     {"NAME":"scale","LABEL":"Orbits/Scale","TYPE":"float","DEFAULT":0.77,"MIN":0.25,"MAX":1.65},
     {"NAME":"stretch","LABEL":"Orbits/Eccentricity","TYPE":"float","DEFAULT":0.46,"MIN":0,"MAX":0.73},
     {"NAME":"fan","LABEL":"Orbits/Fan","TYPE":"float","DEFAULT":1.17,"MIN":0,"MAX":2.4},
@@ -32,7 +32,7 @@ void main() {
     float pixel = 0.9 / RENDERSIZE.y;
     float t = TIME * speed + phase;
     vec3 emission = vec3(0.0);
-    for (int i = 0; i < 16; ++i) {
+    for (int i = 0; i < 48; ++i) {
         if (i >= rings) break;
         float k = float(i);
         float outer = (k + 0.6) / float(rings);

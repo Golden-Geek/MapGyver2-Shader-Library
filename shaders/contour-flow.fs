@@ -12,7 +12,8 @@
     {"NAME":"speed","LABEL":"Motion/Speed","TYPE":"float","DEFAULT":0.23,"MIN":-3,"MAX":3},
     {"NAME":"foreground","LABEL":"Colors/Foreground","TYPE":"color","DEFAULT":[0.13,0.87,0.7,1]},
     {"NAME":"accent","LABEL":"Colors/Accent","TYPE":"color","DEFAULT":[1,0.5,0.14,1]},
-    {"NAME":"background","LABEL":"Colors/Background","TYPE":"color","DEFAULT":[0.013,0.022,0.05,1]}
+    {"NAME":"background","LABEL":"Colors/Background","TYPE":"color","DEFAULT":[0.013,0.022,0.05,1]},
+    {"NAME":"pointerPosition","LABEL":"Interaction/Pointer Position","TYPE":"point2D","DEFAULT":[0.5,0.5],"MIN":[0,0],"MAX":[1,1]}
   ]
 }*/
 
@@ -34,7 +35,7 @@ float noise2(vec2 p) {
 }
 
 void main() {
-    vec2 p = (isf_FragNormCoord - 0.5) * vec2(RENDERSIZE.x / RENDERSIZE.y, 1.0) * scale;
+    vec2 p = (isf_FragNormCoord - pointerPosition) * vec2(RENDERSIZE.x / RENDERSIZE.y, 1.0) * scale;
     float t = TIME * speed;
     float height = 0.72 * noise2(p + vec2(t, 0.16 * t)) + 0.28 * noise2(1.83 * p + vec2(-0.49 * t, 3.2));
     float phase = height * density;

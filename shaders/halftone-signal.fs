@@ -14,7 +14,8 @@
     {"NAME":"waveCount","LABEL":"Signal/Wave Frequency","TYPE":"float","DEFAULT":3.4,"MIN":0.5,"MAX":12},
     {"NAME":"bend","LABEL":"Signal/Wave Bend","TYPE":"float","DEFAULT":0.22,"MIN":0,"MAX":0.8},
     {"NAME":"speed","LABEL":"Motion/Speed","TYPE":"float","DEFAULT":0.65,"MIN":-2,"MAX":2},
-    {"NAME":"phase","LABEL":"Motion/Phase","TYPE":"float","DEFAULT":0.55,"MIN":0,"MAX":6.283185}
+    {"NAME":"phase","LABEL":"Motion/Phase","TYPE":"float","DEFAULT":0.55,"MIN":0,"MAX":6.283185},
+    {"NAME":"pointerPosition","LABEL":"Interaction/Pointer Position","TYPE":"point2D","DEFAULT":[0.5,0.5],"MIN":[0,0],"MAX":[1,1]}
   ]
 }*/
 
@@ -31,7 +32,9 @@ void main() {
     vec2 local = grid - cell;
     vec2 center = cell / density;
     float t = TIME * speed + phase;
-    vec2 origin = 0.15 * vec2(cos(t), sin(0.74 * t));
+    vec2 cursor = (pointerPosition - 0.5) * vec2(RENDERSIZE.x / RENDERSIZE.y, 1.0);
+    vec2 origin = 0.15 * vec2(cos(t), sin(0.74 * t))
+                  + vec2(c * cursor.x - s * cursor.y, s * cursor.x + c * cursor.y);
     float radius = length(center - origin);
     float wave = cos(6.283185 * waveCount * radius - 2.0 * t
                      + 6.0 * bend * sin(4.0 * center.y + t))

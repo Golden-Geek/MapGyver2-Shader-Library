@@ -6,7 +6,7 @@
   "DESCRIPTION": "One texture. Fold media into rotating mirrored wedges with a movable origin and zoom.",
   "INPUTS": [
     {"NAME":"sourceImage","LABEL":"Source Image","TYPE":"image"},
-    {"NAME":"wedges","LABEL":"Mirror/Wedges","TYPE":"long","DEFAULT":7,"MIN":2,"MAX":24},
+    {"NAME":"wedges","LABEL":"Mirror/Wedges","TYPE":"long","DEFAULT":7,"MIN":2},
     {"NAME":"zoom","LABEL":"Mirror/Zoom","TYPE":"float","DEFAULT":1.45,"MIN":0.35,"MAX":5},
     {"NAME":"center","LABEL":"Mirror/Source Center","TYPE":"point2D","DEFAULT":[0.5,0.5],"MIN":[0,0],"MAX":[1,1]},
     {"NAME":"angle","LABEL":"Pattern/Angle","TYPE":"float","DEFAULT":0,"MIN":-180,"MAX":180},

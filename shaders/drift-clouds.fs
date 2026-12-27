@@ -10,7 +10,8 @@
     {"NAME":"contrast","LABEL":"Noise/Contrast","TYPE":"float","DEFAULT":0.65,"MIN":0,"MAX":1},
     {"NAME":"speed","LABEL":"Motion/Speed","TYPE":"float","DEFAULT":0.18,"MIN":-3,"MAX":3},
     {"NAME":"foreground","LABEL":"Colors/Foreground","TYPE":"color","DEFAULT":[0.44,0.78,0.96,1]},
-    {"NAME":"background","LABEL":"Colors/Background","TYPE":"color","DEFAULT":[0.055,0.046,0.16,1]}
+    {"NAME":"background","LABEL":"Colors/Background","TYPE":"color","DEFAULT":[0.055,0.046,0.16,1]},
+    {"NAME":"pointerPosition","LABEL":"Interaction/Pointer Position","TYPE":"point2D","DEFAULT":[0.5,0.5],"MIN":[0,0],"MAX":[1,1]}
   ]
 }*/
 
@@ -32,7 +33,7 @@ float noise2(vec2 p) {
 }
 
 void main() {
-    vec2 p = (isf_FragNormCoord - 0.5) * vec2(RENDERSIZE.x / RENDERSIZE.y, 1.0) * scale;
+    vec2 p = (isf_FragNormCoord - pointerPosition) * vec2(RENDERSIZE.x / RENDERSIZE.y, 1.0) * scale;
     float t = TIME * speed;
     vec2 bend = vec2(noise2(p * 0.6 + vec2(t * 0.3, 5)), noise2(p * 0.6 + vec2(8, t * 0.23)));
     p += 1.65 * bend + vec2(t * 0.44, -t * 0.19);

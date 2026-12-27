@@ -6,7 +6,7 @@
   "DESCRIPTION": "Subtle glitch that lets softly edged codec blocks surface and dissolve, tinting pockets of the image with delayed color.",
   "INPUTS": [
     {"NAME":"sourceImage","LABEL":"Source Image","TYPE":"image"},
-    {"NAME":"rows","LABEL":"Blocks/Rows","TYPE":"long","DEFAULT":16,"MIN":5,"MAX":48},
+    {"NAME":"rows","LABEL":"Blocks/Rows","TYPE":"long","DEFAULT":16,"MIN":5},
     {"NAME":"coverage","LABEL":"Blocks/Coverage","TYPE":"float","DEFAULT":0.42,"MIN":0,"MAX":1},
     {"NAME":"softness","LABEL":"Blocks/Softness","TYPE":"float","DEFAULT":0.13,"MIN":0.015,"MAX":0.4},
     {"NAME":"detail","LABEL":"Signal/Detail Retention","TYPE":"float","DEFAULT":0.68,"MIN":0,"MAX":1},
@@ -49,6 +49,7 @@ void main() {
     float border = min(bounds.x, bounds.y);
     float mask = amount * gate * envelope * smoothstep(0.0, max(softness, float(rows) / RENDERSIZE.y), border)
                  * smoothstep(0.0, 0.07, coverage);
+    mask *= 1.0 - smoothstep(0.52, 1.1, float(rows) / RENDERSIZE.y);
     if (mask <= 0.0001 || dry.a <= 0.0) {
         gl_FragColor = dry;
         return;

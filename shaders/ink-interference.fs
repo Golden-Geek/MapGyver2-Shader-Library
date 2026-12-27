@@ -13,7 +13,8 @@
     {"NAME":"separation","LABEL":"Lens/Separation","TYPE":"float","DEFAULT":0.47,"MIN":0.03,"MAX":0.95},
     {"NAME":"angle","LABEL":"Lens/Rotation","TYPE":"float","DEFAULT":-0.31,"MIN":-3.141593,"MAX":3.141593},
     {"NAME":"speed","LABEL":"Motion/Speed","TYPE":"float","DEFAULT":0.30,"MIN":-2,"MAX":2},
-    {"NAME":"phase","LABEL":"Motion/Phase","TYPE":"float","DEFAULT":1.2,"MIN":0,"MAX":6.283185}
+    {"NAME":"phase","LABEL":"Motion/Phase","TYPE":"float","DEFAULT":1.2,"MIN":0,"MAX":6.283185},
+    {"NAME":"pointerPosition","LABEL":"Interaction/Pointer Position","TYPE":"point2D","DEFAULT":[0.5,0.5],"MIN":[0,0],"MAX":[1,1]}
   ]
 }*/
 
@@ -28,7 +29,7 @@ float stroke(float linePhase, float width) {
 }
 
 void main() {
-    vec2 p = (isf_FragNormCoord - 0.5) * vec2(RENDERSIZE.x / RENDERSIZE.y, 1.0);
+    vec2 p = (isf_FragNormCoord - pointerPosition) * vec2(RENDERSIZE.x / RENDERSIZE.y, 1.0);
     float c = cos(angle);
     float s = sin(angle);
     p = vec2(c * p.x - s * p.y, s * p.x + c * p.y);

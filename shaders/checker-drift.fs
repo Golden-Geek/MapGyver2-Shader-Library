@@ -11,7 +11,8 @@
     {"NAME":"speed","LABEL":"Motion/Speed","TYPE":"float","DEFAULT":0.25,"MIN":-3,"MAX":3},
     {"NAME":"tileA","LABEL":"Colors/Tile A","TYPE":"color","DEFAULT":[0.08,0.35,0.92,1]},
     {"NAME":"tileB","LABEL":"Colors/Tile B","TYPE":"color","DEFAULT":[0.84,0.96,1,1]},
-    {"NAME":"background","LABEL":"Colors/Background","TYPE":"color","DEFAULT":[0.013,0.022,0.05,1]}
+    {"NAME":"background","LABEL":"Colors/Background","TYPE":"color","DEFAULT":[0.013,0.022,0.05,1]},
+    {"NAME":"pointerPosition","LABEL":"Interaction/Pointer Position","TYPE":"point2D","DEFAULT":[0.5,0.5],"MIN":[0,0],"MAX":[1,1]}
   ]
 }*/
 
@@ -19,8 +20,8 @@
 // Copyright (c) 2026 Golden Geek
 
 void main() {
-    vec2 p = (isf_FragNormCoord - 0.5) * vec2(RENDERSIZE.x / RENDERSIZE.y, 1.0);
-    float a = radians(angle);
+    vec2 p = (isf_FragNormCoord - pointerPosition) * vec2(RENDERSIZE.x / RENDERSIZE.y, 1.0);
+    float a = radians(angle + 25.0 * (pointerPosition.y - 0.5));
     p = mat2(cos(a), sin(a), -sin(a), cos(a)) * p * density + TIME * speed * vec2(1.0, 0.53);
     vec2 f = abs(fract(p) - 0.5);
     float distanceToEdge = 0.5 - max(f.x, f.y);

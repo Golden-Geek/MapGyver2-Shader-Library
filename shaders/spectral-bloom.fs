@@ -5,7 +5,7 @@
   "CATEGORIES": ["Patterns"],
   "DESCRIPTION": "A psychedelic rosette of nested neon petals. Change the symmetry, twist the light bands, and orbit a three-color spectrum.",
   "INPUTS": [
-    {"NAME":"petals","LABEL":"Rosette/Petals","TYPE":"long","DEFAULT":9,"MIN":3,"MAX":20},
+    {"NAME":"petals","LABEL":"Rosette/Petals","TYPE":"long","DEFAULT":9,"MIN":3},
     {"NAME":"scale","LABEL":"Rosette/Scale","TYPE":"float","DEFAULT":1.05,"MIN":0.4,"MAX":2.5},
     {"NAME":"bands","LABEL":"Rosette/Bands","TYPE":"float","DEFAULT":7,"MIN":2,"MAX":20},
     {"NAME":"twist","LABEL":"Rosette/Twist","TYPE":"float","DEFAULT":2.2,"MIN":-7,"MAX":7},
@@ -15,7 +15,8 @@
     {"NAME":"cycle","LABEL":"Colors/Cycle","TYPE":"float","DEFAULT":0.42,"MIN":-2,"MAX":2},
     {"NAME":"colorA","LABEL":"Colors/Magenta","TYPE":"color","DEFAULT":[1,0.075,0.40,1]},
     {"NAME":"colorB","LABEL":"Colors/Cyan","TYPE":"color","DEFAULT":[0.10,0.93,1,1]},
-    {"NAME":"colorC","LABEL":"Colors/Gold","TYPE":"color","DEFAULT":[1,0.60,0.075,1]}
+    {"NAME":"colorC","LABEL":"Colors/Gold","TYPE":"color","DEFAULT":[1,0.60,0.075,1]},
+    {"NAME":"pointerPosition","LABEL":"Interaction/Pointer Position","TYPE":"point2D","DEFAULT":[0.5,0.5],"MIN":[0,0],"MAX":[1,1]}
   ]
 }*/
 
@@ -30,14 +31,16 @@ vec3 palette(float hue) {
 }
 
 void main() {
-    vec2 p = (isf_FragNormCoord - 0.5) * vec2(RENDERSIZE.x / RENDERSIZE.y, 1.0) / scale;
+    vec2 p = (isf_FragNormCoord - pointerPosition) * vec2(RENDERSIZE.x / RENDERSIZE.y, 1.0) / scale;
     float r = length(p);
     float angle = atan(p.y, p.x + 0.000001);
     float t = TIME * speed + phase;
     float sector = float(petals) * (angle + twist * r * (0.25 + 0.85 * r)) + 0.55 * t;
     float envelope = smoothstep(0.015, 0.24, r);
-    float upper = cos(sector + 2.7 * r - 0.41 * t);
-    float lower = cos(2.0 * sector - 9.0 * r + 0.33 * t);
+    float angularDensity = float(petals) / (max(r, 0.015) * scale * RENDERSIZE.y);
+    float resolved = 1.0 - smoothstep(0.26, 1.7, angularDensity);
+    float upper = resolved * cos(sector + 2.7 * r - 0.41 * t);
+    float lower = resolved * cos(2.0 * sector - 9.0 * r + 0.33 * t);
     float phaseLine = bands * r + fold * envelope * (0.59 * upper + 0.15 * lower) - 0.21 * t;
     float wave = cos(6.283185 * phaseLine);
     float fringePhase = phaseLine + 0.15 * lower * envelope;

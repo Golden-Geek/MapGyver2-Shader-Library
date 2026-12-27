@@ -16,7 +16,8 @@
     {"NAME":"rightTint","LABEL":"Colors/Right Face","TYPE":"color","DEFAULT":[0.068,0.49,0.51,1]},
     {"NAME":"leftTint","LABEL":"Colors/Left Face","TYPE":"color","DEFAULT":[0.21,0.83,0.71,1]},
     {"NAME":"topTint","LABEL":"Colors/Top Face","TYPE":"color","DEFAULT":[1,0.56,0.28,1]},
-    {"NAME":"ground","LABEL":"Colors/Grout","TYPE":"color","DEFAULT":[0.018,0.043,0.085,1]}
+    {"NAME":"ground","LABEL":"Colors/Grout","TYPE":"color","DEFAULT":[0.018,0.043,0.085,1]},
+    {"NAME":"pointerPosition","LABEL":"Interaction/Pointer Position","TYPE":"point2D","DEFAULT":[0.5,0.5],"MIN":[0,0],"MAX":[1,1]}
   ]
 }*/
 
@@ -47,7 +48,9 @@ void main() {
     float seam = (lead - runnerUp) / 1.732051;
     vec3 tint = faceVertical == lead ? topTint.rgb : (faceRight >= faceLeft ? rightTint.rgb : leftTint.rgb);
     float t = TIME * speed + phase;
-    float travel = length(center * vec2(0.84, 1.1) - vec2(2.4 * cos(0.28 * t), 0.0));
+    vec2 cursor = (pointerPosition - 0.5) * vec2(RENDERSIZE.x / RENDERSIZE.y, 1.0) * scale;
+    vec2 centerOfWave = vec2(c * cursor.x - s * cursor.y, s * cursor.x + c * cursor.y);
+    float travel = length((center - centerOfWave) * vec2(0.84, 1.1) - vec2(2.4 * cos(0.28 * t), 0.0));
     float wave = 0.5 + 0.5 * sin(waveScale * travel - 1.7 * t);
     float aa = max(0.001, 0.75 * scale / RENDERSIZE.y);
     float outer = smoothstep(grout - aa, grout + aa, min(border, seam));

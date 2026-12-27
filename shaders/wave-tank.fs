@@ -5,7 +5,7 @@
   "CATEGORIES": ["Organic"],
   "DESCRIPTION": "Circular wave emitters meet in a lit water surface. Adjust the wavelength, emitter spacing, damping, and illumination.",
   "INPUTS": [
-    {"NAME":"emitters","LABEL":"Waves/Emitters","TYPE":"long","DEFAULT":3,"MIN":1,"MAX":7},
+    {"NAME":"emitters","LABEL":"Waves/Emitters","TYPE":"long","DEFAULT":3,"MIN":1,"MAX":24},
     {"NAME":"spacing","LABEL":"Waves/Emitter Spread","TYPE":"float","DEFAULT":0.29,"MIN":0,"MAX":0.65},
     {"NAME":"wavelength","LABEL":"Waves/Wavelength","TYPE":"float","DEFAULT":0.14,"MIN":0.035,"MAX":0.36},
     {"NAME":"damping","LABEL":"Waves/Damping","TYPE":"float","DEFAULT":2.1,"MIN":0,"MAX":8},
@@ -16,7 +16,8 @@
     {"NAME":"gleam","LABEL":"Light/Gleam","TYPE":"float","DEFAULT":0.77,"MIN":0,"MAX":1},
     {"NAME":"deep","LABEL":"Colors/Depth","TYPE":"color","DEFAULT":[0.055,0.09,0.26,1]},
     {"NAME":"shallow","LABEL":"Colors/Crests","TYPE":"color","DEFAULT":[0.11,0.54,0.76,1]},
-    {"NAME":"lightTint","LABEL":"Colors/Light","TYPE":"color","DEFAULT":[1,0.83,0.55,1]}
+    {"NAME":"lightTint","LABEL":"Colors/Light","TYPE":"color","DEFAULT":[1,0.83,0.55,1]},
+    {"NAME":"pointerPosition","LABEL":"Interaction/Pointer Position","TYPE":"point2D","DEFAULT":[0.5,0.5],"MIN":[0,0],"MAX":[1,1]}
   ]
 }*/
 
@@ -30,11 +31,13 @@ void main() {
     float waveNumber = 6.283185 / wavelength;
     float height = 0.0;
     vec2 slope = vec2(0.0);
-    for (int i = 0; i < 7; ++i) {
+    vec2 cursor = (pointerPosition - 0.5) * vec2(aspect, 1.0);
+    for (int i = 0; i < 24; ++i) {
         if (i >= emitters) break;
         float k = float(i);
         float bearing = 6.283185 * k / float(emitters) + 0.25 + 0.17 * sin(t * 0.47);
         vec2 source = spacing * vec2(aspect * 0.72 * cos(bearing), sin(bearing));
+        if (i == 0) source += cursor;
         vec2 v = p - source;
         float r = sqrt(dot(v, v) + 0.0002);
         float wave = waveNumber * r - 3.0 * t + 0.81 * k;

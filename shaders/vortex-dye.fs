@@ -5,7 +5,7 @@
   "CATEGORIES": ["Organic"],
   "DESCRIPTION": "Streams of colored dye stretch into eddies around moving vortices. Control circulation, ribbon density, and fine marbling.",
   "INPUTS": [
-    {"NAME":"eddies","LABEL":"Flow/Eddies","TYPE":"long","DEFAULT":4,"MIN":1,"MAX":8},
+    {"NAME":"eddies","LABEL":"Flow/Eddies","TYPE":"long","DEFAULT":4,"MIN":1,"MAX":24},
     {"NAME":"circulation","LABEL":"Flow/Circulation","TYPE":"float","DEFAULT":2.9,"MIN":-6,"MAX":6},
     {"NAME":"core","LABEL":"Flow/Core Size","TYPE":"float","DEFAULT":0.36,"MIN":0.12,"MAX":0.75},
     {"NAME":"density","LABEL":"Dye/Ribbons","TYPE":"float","DEFAULT":8.0,"MIN":2,"MAX":20},
@@ -14,7 +14,8 @@
     {"NAME":"phase","LABEL":"Motion/Phase","TYPE":"float","DEFAULT":1.55,"MIN":0,"MAX":6.283185},
     {"NAME":"ink","LABEL":"Colors/Deep Water","TYPE":"color","DEFAULT":[0.045,0.16,0.31,1]},
     {"NAME":"dye","LABEL":"Colors/Dye","TYPE":"color","DEFAULT":[0.07,0.73,0.66,1]},
-    {"NAME":"filament","LABEL":"Colors/Filament","TYPE":"color","DEFAULT":[1,0.44,0.19,1]}
+    {"NAME":"filament","LABEL":"Colors/Filament","TYPE":"color","DEFAULT":[1,0.44,0.19,1]},
+    {"NAME":"pointerPosition","LABEL":"Interaction/Pointer Position","TYPE":"point2D","DEFAULT":[0.5,0.5],"MIN":[0,0],"MAX":[1,1]}
   ]
 }*/
 
@@ -32,12 +33,14 @@ void main() {
     vec2 p = (isf_FragNormCoord - 0.5) * vec2(aspect, 1.0);
     float t = TIME * speed + phase;
     vec2 q = p;
-    for (int i = 0; i < 8; ++i) {
+    vec2 cursor = (pointerPosition - 0.5) * vec2(aspect, 1.0);
+    for (int i = 0; i < 24; ++i) {
         if (i >= eddies) break;
         float k = float(i);
         float a = 2.399963 * k + t * (0.19 + 0.12 * sin(k));
         float orbit = mix(0.10, 0.39, sqrt((k + 0.5) / float(eddies)));
         vec2 center = orbit * vec2(aspect * cos(a), 0.88 * sin(a));
+        if (i == 0) center += cursor;
         vec2 v = q - center;
         float direction = mod(k, 2.0) == 0.0 ? 1.0 : -1.0;
         float twist = direction * circulation * (1.0 + 0.27 * sin(t + a)) * exp(-dot(v, v) / (core * core));

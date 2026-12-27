@@ -11,7 +11,8 @@
     {"NAME":"softness","LABEL":"Pattern/Softness","TYPE":"float","DEFAULT":0.035,"MIN":0,"MAX":0.4},
     {"NAME":"speed","LABEL":"Motion/Speed","TYPE":"float","DEFAULT":0.6,"MIN":-3,"MAX":3},
     {"NAME":"foreground","LABEL":"Colors/Foreground","TYPE":"color","DEFAULT":[0.13,0.87,0.7,1]},
-    {"NAME":"background","LABEL":"Colors/Background","TYPE":"color","DEFAULT":[0.013,0.022,0.05,1]}
+    {"NAME":"background","LABEL":"Colors/Background","TYPE":"color","DEFAULT":[0.013,0.022,0.05,1]},
+    {"NAME":"pointerPosition","LABEL":"Interaction/Pointer Position","TYPE":"point2D","DEFAULT":[0.5,0.5],"MIN":[0,0],"MAX":[1,1]}
   ]
 }*/
 
@@ -19,8 +20,8 @@
 // Copyright (c) 2026 Golden Geek
 
 void main() {
-    vec2 p = (isf_FragNormCoord - 0.5) * vec2(RENDERSIZE.x / RENDERSIZE.y, 1.0);
-    float a = radians(angle);
+    vec2 p = (isf_FragNormCoord - pointerPosition) * vec2(RENDERSIZE.x / RENDERSIZE.y, 1.0);
+    float a = radians(angle + 50.0 * (pointerPosition.y - 0.5));
     float phase = density * dot(p, vec2(cos(a), sin(a))) - TIME * speed;
     float edge = max(fwidth(phase) * 0.5, softness);
     float distanceToStripe = abs(fract(phase) - 0.5);

@@ -6,7 +6,7 @@
   "DESCRIPTION": "Subtle glitch with intermittent horizontal slips, fine split-color edges, and a wet/dry control for live video or stills.",
   "INPUTS": [
     {"NAME":"sourceImage","LABEL":"Source Image","TYPE":"image"},
-    {"NAME":"strips","LABEL":"Slip/Strips","TYPE":"long","DEFAULT":24,"MIN":4,"MAX":80},
+    {"NAME":"strips","LABEL":"Slip/Strips","TYPE":"long","DEFAULT":24,"MIN":4},
     {"NAME":"activity","LABEL":"Slip/Activity","TYPE":"float","DEFAULT":0.38,"MIN":0,"MAX":1},
     {"NAME":"shift","LABEL":"Slip/Displacement","TYPE":"float","DEFAULT":0.043,"MIN":0,"MAX":0.2},
     {"NAME":"split","LABEL":"Slip/Color Split","TYPE":"float","DEFAULT":0.007,"MIN":0,"MAX":0.05},
@@ -41,6 +41,7 @@ void main() {
     float edge = min(fract(row), 1.0 - fract(row));
     float rowAA = min(0.2, float(strips) / RENDERSIZE.y);
     float grip = gate * envelope * smoothstep(0.0, rowAA, edge) * smoothstep(0.0, 0.07, activity);
+    grip *= 1.0 - smoothstep(0.52, 1.1, float(strips) / RENDERSIZE.y);
     if (grip <= 0.0001 || amount <= 0.0) {
         gl_FragColor = dry;
         return;

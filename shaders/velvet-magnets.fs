@@ -5,7 +5,7 @@
   "INPUTS":[
     {"NAME":"pointerPosition","LABEL":"Interaction/Pointer Position","TYPE":"point2D","DEFAULT":[0.32,0.59],"MIN":[0,0],"MAX":[1,1]},
     {"NAME":"anchor","LABEL":"Interaction/Second Pole","TYPE":"point2D","DEFAULT":[0.67,0.45],"MIN":[0,0],"MAX":[1,1]},
-    {"NAME":"lines","LABEL":"Field/Line Count","TYPE":"long","DEFAULT":28,"MIN":6,"MAX":75},
+    {"NAME":"lines","LABEL":"Field/Line Count","TYPE":"long","DEFAULT":28,"MIN":6},
     {"NAME":"width","LABEL":"Field/Thread Width","TYPE":"float","DEFAULT":0.16,"MIN":0.035,"MAX":0.39},
     {"NAME":"shimmer","LABEL":"Field/Shimmer","TYPE":"float","DEFAULT":0.63,"MIN":0,"MAX":1},
     {"NAME":"speed","LABEL":"Motion/Speed","TYPE":"float","DEFAULT":0.52,"MIN":-2,"MAX":2},
