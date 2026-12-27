@@ -5,7 +5,7 @@
   "CATEGORIES": ["Texture Effects"],
   "DESCRIPTION": "One texture. Bend live video or stills with layered traveling waves and a wet/dry mix.",
   "INPUTS": [
-    {"NAME":"sourceImage","LABEL":"Source","TYPE":"image"},
+    {"NAME":"sourceImage","LABEL":"Source Image","TYPE":"image"},
     {"NAME":"strength","LABEL":"Warp/Strength","TYPE":"float","DEFAULT":0.09,"MIN":0,"MAX":0.35},
     {"NAME":"frequency","LABEL":"Warp/Frequency","TYPE":"float","DEFAULT":5,"MIN":1,"MAX":24},
     {"NAME":"angle","LABEL":"Pattern/Angle","TYPE":"float","DEFAULT":21,"MIN":-180,"MAX":180},

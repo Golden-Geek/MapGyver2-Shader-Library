@@ -1,6 +1,7 @@
 # MapGyver 2 Shader Library
 
 Open **Shader Library**, select **MapGyver**, and drag a shader into **Medias** or a media folder.
+Use **Shader catalog grid view** to browse the rendered previews.
 The project embeds its own editable copy. Shader controls appear in the Shader channel Inspector.
 For effects, open **Channels → Textures** on the Shader channel and bind media in the order below.
 Use any Picture, Video, Shared Texture, or rendered Media channel as an input.
@@ -21,15 +22,15 @@ Use any Picture, Video, Shared Texture, or rendered Media channel as an input.
 | Organic | Contour Flow | Moving topographic lines and a tinted underlay |
 | Organic | Drift Clouds | Soft layered noise with variable detail and contrast |
 
-| Shader | Texture 0 | Texture 1 | Texture 2 | Use |
+| Shader | First input | Second input | Third input | Use |
 |---|---|---|---|---|
-| Channel Prism | Source | | | Animated RGB separation |
-| Flow Warp | Source | | | Traveling waves displace a still or live feed |
-| Kaleido Mirror | Source | | | Rotating kaleidoscope with movable origin |
-| Luma Dissolve | Source A | Source B | Optional mask | Dissolve by mask luminance. Leaving Texture 2 empty uses a horizontal ramp. |
-| Vector Displace | Source | Vector map | | Red drives X displacement and green drives Y. Mid-gray is neutral and alpha controls strength. |
-| Echo Trails | Source | | | Persistent luminance-gated trails. Try an animated high-contrast source. |
-| Orbit Memory | Source | Optional vector map | | Persistent rotation, zoom and advection. Try Stripe Loom as the source and Drift Clouds as the map. |
+| Channel Prism | Source Image | | | Animated RGB separation |
+| Flow Warp | Source Image | | | Traveling waves displace a still or live feed |
+| Kaleido Mirror | Source Image | | | Rotating kaleidoscope with movable origin |
+| Luma Dissolve | Source A | Source B | Optional Mask | Dissolve by mask luminance. Leaving Optional Mask empty uses a horizontal ramp. |
+| Vector Displace | Source Image | Vector Map | | Red drives X displacement and green drives Y. Mid-gray is neutral and alpha controls strength. |
+| Echo Trails | Source Image | | | Persistent luminance-gated trails. Try an animated high-contrast source. |
+| Orbit Memory | Source Image | Optional Flow Map | | Persistent rotation, zoom and advection. Try Stripe Loom as the source and Drift Clouds as the map. |
 
 For **Echo Trails** and **Orbit Memory**, adjust **Half Life** to change how long history lasts.
 To reset the stored image, enable **Clear History** for a rendered frame and turn it off again.
@@ -42,10 +43,15 @@ All shaders in this repository are original and released under the [MIT License]
 
 Add or edit a self-contained ISF v2 file in `shaders/`. Use a stable lowercase kebab-case
 filename and set `LABEL`, `DESCRIPTION`, `CATEGORIES`, and `INPUTS` in the leading JSON
-header. List image inputs in binding order. For persistent effects, declare the history pass
+header. List image inputs in binding order and give each one a readable `LABEL` for the
+MapGyver Inspector. For persistent effects, declare the history pass
 as a named persistent target, then use an untargeted final pass.
 
-Generate and check the catalog with Node.js. Commit the ISF sources and `catalog.json` together
+Capture a frame of the shader in MapGyver at 16:9 and save it as a 320 × 180 WebP in
+`thumbnails/` with the same filename stem. Bind example media when capturing a texture
+effect. Keep each thumbnail under 64 KiB.
+
+Generate and check the catalog with Node.js. Commit the ISF sources, thumbnails, and `catalog.json` together
 on `main`. MapGyver's Refresh button reads the new catalog once GitHub serves the updated snapshot.
 
 ```sh

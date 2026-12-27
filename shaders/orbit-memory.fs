@@ -5,7 +5,7 @@
   "CATEGORIES": ["Feedback Effects"],
   "DESCRIPTION": "Two textures. Swirl a persistent copy of the source through an optional red-green flow map as it fades.",
   "INPUTS": [
-    {"NAME":"sourceImage","LABEL":"Source","TYPE":"image"},
+    {"NAME":"sourceImage","LABEL":"Source Image","TYPE":"image"},
     {"NAME":"vectorImage","LABEL":"Optional Flow Map","TYPE":"image"},
     {"NAME":"lifetime","LABEL":"Feedback/Half Life (s)","TYPE":"float","DEFAULT":1.55,"MIN":0.05,"MAX":4},
     {"NAME":"injection","LABEL":"Feedback/Source Injection","TYPE":"float","DEFAULT":0.24,"MIN":0,"MAX":1},

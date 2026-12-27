@@ -5,7 +5,7 @@
   "CATEGORIES": ["Feedback Effects"],
   "DESCRIPTION": "One texture. Keep a fading history of moving bright details. Raise the luma gate to clear dark backdrops.",
   "INPUTS": [
-    {"NAME":"sourceImage","LABEL":"Source","TYPE":"image"},
+    {"NAME":"sourceImage","LABEL":"Source Image","TYPE":"image"},
     {"NAME":"lifetime","LABEL":"Feedback/Half Life (s)","TYPE":"float","DEFAULT":0.65,"MIN":0.03,"MAX":3},
     {"NAME":"gate","LABEL":"Feedback/Luma Gate","TYPE":"float","DEFAULT":0.08,"MIN":0,"MAX":0.95},
     {"NAME":"zoom","LABEL":"Feedback/Zoom per Second","TYPE":"float","DEFAULT":0.12,"MIN":-0.9,"MAX":0.9},

@@ -5,7 +5,7 @@
   "CATEGORIES": ["Texture Effects"],
   "DESCRIPTION": "One texture. Separate red and blue in opposite directions and animate the split.",
   "INPUTS": [
-    {"NAME":"sourceImage","LABEL":"Source","TYPE":"image"},
+    {"NAME":"sourceImage","LABEL":"Source Image","TYPE":"image"},
     {"NAME":"spread","LABEL":"Prism/Spread","TYPE":"float","DEFAULT":0.015,"MIN":0,"MAX":0.18},
     {"NAME":"pulse","LABEL":"Motion/Pulse Depth","TYPE":"float","DEFAULT":0.45,"MIN":0,"MAX":1},
     {"NAME":"angle","LABEL":"Pattern/Angle","TYPE":"float","DEFAULT":-18,"MIN":-180,"MAX":180},

@@ -5,7 +5,7 @@
   "CATEGORIES": ["Texture Effects"],
   "DESCRIPTION": "Two textures. Use the second texture’s red and green channels to displace the first, with optional animated drift.",
   "INPUTS": [
-    {"NAME":"sourceImage","LABEL":"Source","TYPE":"image"},
+    {"NAME":"sourceImage","LABEL":"Source Image","TYPE":"image"},
     {"NAME":"vectorImage","LABEL":"Vector Map","TYPE":"image"},
     {"NAME":"strength","LABEL":"Displace/Strength","TYPE":"float","DEFAULT":0.12,"MIN":0,"MAX":0.55},
     {"NAME":"scale","LABEL":"Displace/Map Scale","TYPE":"float","DEFAULT":1,"MIN":0.2,"MAX":6},

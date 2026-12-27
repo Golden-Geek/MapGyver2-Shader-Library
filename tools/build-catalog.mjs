@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
@@ -27,14 +28,19 @@ const shaders = await Promise.all(files.map(async (file) => {
     // Reserve room for the license and provenance MapGyver adds to embedded copies.
     assert(Buffer.byteLength(code) + Buffer.byteLength(license) + 1024 <= 128 * 1024,
         `Shader exceeds MapGyver's source limit in ${file}`);
-    return { category, id, label, description, code };
+    const preview = await readFile(new URL(`thumbnails/${id}.webp`, root));
+    assert(preview.length > 12 && preview.length <= 64 * 1024 &&
+        preview.toString('ascii', 0, 4) === 'RIFF' && preview.toString('ascii', 8, 12) === 'WEBP',
+        `Expected a WebP thumbnail no larger than 64 KiB for ${file}`);
+    const thumbnail = createHash('sha256').update(preview).digest('hex');
+    return { category, id, label, description, code, thumbnail };
 }));
 shaders.sort((a, b) => a.category - b.category || a.label.localeCompare(b.label, 'en'));
 
 const catalog = JSON.stringify({
     version: 1,
     license: license.replaceAll('\r\n', '\n'),
-    shaders: shaders.map(({ id, label, description, code }) => ({ id, label, description, code }))
+    shaders: shaders.map(({ id, label, description, code, thumbnail }) => ({ id, label, description, code, thumbnail }))
 }, null, 2) + '\n';
 assert(Buffer.byteLength(catalog) <= 1024 * 1024, 'Catalog exceeds 1 MiB');
 
