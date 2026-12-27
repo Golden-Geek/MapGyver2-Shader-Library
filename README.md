@@ -34,7 +34,7 @@ Use any Picture, Video, Shared Texture, or rendered Media channel as an input.
 | Organic | Drift Clouds | Soft layered noise with variable detail and contrast |
 | Organic | Liquid Alloy | Steer merging metallic drops and shape their orbit, film, and reflections |
 | Organic | Mycelium Run | An organic worm tunnel with bending folds and luminous veins |
-| Organic | Noise Field | Still or evolving noise with adjustable detail, distortion, and a grayscale or three-color output |
+| Organic | Noise Field | Grayscale fractal noise for shader inputs, with optional motion, distortion, and color |
 | Organic | Ripple Glass | Two interactive wave sources refract the liquid surface |
 | Organic | Vortex Dye | Moving eddies that stretch dye into marbled filaments |
 | Organic | Wave Tank | Damped ripple interference with adjustable surface lighting |
@@ -68,16 +68,17 @@ selects the combined output (0), source (1), optical flow (2), or particles and 
 For generators with a **Phase** control, set **Motion / Speed** to zero to hold the pattern.
 Adjust **Phase** to choose a still or animate it from the timeline.
 
-In **Noise Field**, increase **Pattern / Scale** for finer grain. Use **Detail / Octaves**
-and **Persistence** to add finer layers, and **Distortion** to bend the pattern. **Fold**
-blends from smooth noise at zero toward billows at −1 or ridges at +1. Pick a **Seed** to
-change the layout and drag in the Shader Editor to pan it.
+**Noise Field** starts with five layers of still, opaque grayscale noise. Bind it under
+**Textures** on another shader and sample the RGB channels for a mask or modulation map.
+Increase **Pattern / Scale** for finer grain. Use **Detail / Octaves** and **Persistence**
+to adjust the finer layers, and **Distortion** to bend the pattern. **Fold** blends from
+smooth noise at zero toward billows at −1 or ridges at +1. Pick a **Seed** to change the
+layout and drag in the Shader Editor to pan it.
 
-**Motion / Drift** moves the pattern horizontally and vertically in canvas heights per
-second at **Speed** 1. **Evolution** changes the shapes in place. Turn off **Animate** for
-a reproducible still and scrub **Phase** to choose its shape. **Color / Monochrome**
-produces opaque grayscale. In color mode, set the **Shadows**, **Midtones**, and
-**Highlights** colors, including alpha, and use **Palette Midpoint** to position the midtone.
+Enable **Motion / Animate** to let **Drift** translate the pattern and **Evolution** morph
+it in place. Drift is measured in canvas heights per second at **Speed** 1. Scrub **Phase**
+to choose a still. Turn off **Color / Monochrome** to use the **Shadows**, **Midtones**,
+and **Highlights** colors, including alpha. **Palette Midpoint** positions the midtone.
 
 For **Contour Plexus**, bind **Textures → Optional Influence Map** to any Media or specific
 Channel. **Luma Influence** uses bright areas to reveal the network, **Node Deflection** moves
