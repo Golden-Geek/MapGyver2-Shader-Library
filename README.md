@@ -20,11 +20,13 @@ Use any Picture, Video, Shared Texture, or rendered Media channel as an input.
 | Patterns | Orbit Rings | Expanding or contracting concentric bands |
 | Patterns | Palette Sweep | A rotating three-color gradient |
 | Patterns | Prism Tiles | Triangles with independently cycling colors |
+| Patterns | Prism Vault | A polygon tunnel with beveled ribs and twisting light rails |
 | Patterns | Ribbon Terrain | Perspective ridges and crosswires with two-tone glow |
 | Patterns | Spectral Bloom | Twisting neon petals and nested bands |
 | Patterns | Stripe Loom | Traveling adjustable stripes, also usable as an alpha mask |
 | Organic | Caustic Weave | Intersecting refracted light filaments |
 | Organic | Contour Flow | Moving topographic lines and a tinted underlay |
+| Organic | Contour Plexus | A drifting network with optional texture influence |
 | Organic | Drift Clouds | Soft layered noise with variable detail and contrast |
 | Organic | Liquid Alloy | Polished metaballs that merge, with optional transparent surroundings |
 | Organic | Vortex Dye | Moving eddies that stretch dye into marbled filaments |
@@ -33,9 +35,11 @@ Use any Picture, Video, Shared Texture, or rendered Media channel as an input.
 | Shader | First input | Second input | Third input | Use |
 |---|---|---|---|---|
 | Channel Prism | Source Image | | | Animated RGB separation |
+| Codec Veil | Source Image | | | Soft codec blocks pick up neighboring color while retaining original detail |
 | Flow Warp | Source Image | | | Traveling waves displace a still or live feed |
 | Kaleido Mirror | Source Image | | | Rotating kaleidoscope with movable origin |
 | Luma Dissolve | Source A | Source B | Optional Mask | Dissolve by mask luminance. Leaving Optional Mask empty uses a horizontal ramp. |
+| Phase Slip | Source Image | | | Brief horizontal shifts with fine color separation |
 | Vector Displace | Source Image | Vector Map | | Red drives X displacement and green drives Y. Mid-gray is neutral and alpha controls strength. |
 | Echo Trails | Source Image | | | Persistent luminance-gated trails. Try an animated high-contrast source. |
 | Orbit Memory | Source Image | Optional Flow Map | | Persistent rotation, zoom and advection. Try Stripe Loom as the source and Drift Clouds as the map. |
@@ -46,6 +50,11 @@ Raise **Luma Gate** on Echo Trails to isolate streaks from a bright moving subje
 
 For generators with a **Phase** control, set **Motion / Speed** to zero to hold the pattern.
 Adjust **Phase** to choose a still or animate it from the timeline.
+
+For **Contour Plexus**, bind **Textures → Optional Influence Map** to any Media or specific
+Channel. **Luma Influence** uses bright areas to reveal the network, **Node Deflection** moves
+points using the same luminance, and **Color Influence** blends the texture's color into the light.
+Transparent areas have no influence. With the slot empty, the plexus runs on its own.
 
 The collection takes cues from the categories in [MadMapper's factory materials and generators](https://madmapper.com/files/01-Introduction%20to%20the%20User%20Interface.pdf#page=5).
 Ribbon Terrain takes inspiration from the [Line Scape generator in Resolume](https://resolume.com/support/en/6/sources).
