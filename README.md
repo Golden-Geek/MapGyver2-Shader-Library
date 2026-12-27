@@ -40,8 +40,12 @@ Use any Picture, Video, Shared Texture, or rendered Media channel as an input.
 | Kaleido Mirror | Source Image | | | Rotating kaleidoscope with movable origin |
 | Luma Dissolve | Source A | Source B | Optional Mask | Dissolve by mask luminance. Leaving Optional Mask empty uses a horizontal ramp. |
 | Phase Slip | Source Image | | | Brief horizontal shifts with fine color separation |
+| Silhouette Scanner | Silhouette Input | | | Luminous scan lines and a moving light sheet clipped to the silhouette |
 | Vector Displace | Source Image | Vector Map | | Red drives X displacement and green drives Y. Mid-gray is neutral and alpha controls strength. |
+| Afterimage Silk | Silhouette Input | | | Body outlines pull colored, curling ribbons through time |
 | Echo Trails | Source Image | | | Persistent luminance-gated trails. Try an animated high-contrast source. |
+| Footfall Ripples | Silhouette Input | | | Changes in the silhouette send waves through a simulated water surface |
+| Motion Matte | Camera Image | Optional Clean Plate | | Extract a soft white-on-transparent foreground matte from a fixed camera |
 | Orbit Memory | Source Image | Optional Flow Map | | Persistent rotation, zoom and advection. Try Stripe Loom as the source and Drift Clouds as the map. |
 
 For **Echo Trails** and **Orbit Memory**, adjust **Half Life** to change how long history lasts.
@@ -55,6 +59,21 @@ For **Contour Plexus**, bind **Textures → Optional Influence Map** to any Medi
 Channel. **Luma Influence** uses bright areas to reveal the network, **Node Deflection** moves
 points using the same luminance, and **Color Influence** blends the texture's color into the light.
 Transparent areas have no influence. With the slot empty, the plexus runs on its own.
+
+### Webcam and depth silhouettes
+
+For a regular webcam, bind its Media to **Motion Matte → Textures → Camera Image**. Keep the
+camera fixed. Step out of view, enable **Capture Background** while a frame renders, then turn
+it off. **Lock Background** keeps that reference fixed so a person can hold a pose. Another
+option is binding a still of the empty scene to **Optional Clean Plate**. Tune **Threshold** for
+the room's lighting. The background matte uses differences against the empty scene, so lighting
+changes and other moving objects can appear in the mask.
+
+Bind **Motion Matte** to **Silhouette Input** in **Afterimage Silk**, **Silhouette Scanner**, or
+**Footfall Ripples**. For a Kinect or another depth camera, bind an existing silhouette or
+normalized grayscale depth feed directly. Use **Invert Luma** for dark subjects on a light
+background. Enable **Use Alpha Only** for a feed with an alpha cutout whose colors should be
+ignored. A white subject on black works with the defaults.
 
 The collection takes cues from the categories in [MadMapper's factory materials and generators](https://madmapper.com/files/01-Introduction%20to%20the%20User%20Interface.pdf#page=5).
 Ribbon Terrain takes inspiration from the [Line Scape generator in Resolume](https://resolume.com/support/en/6/sources).
