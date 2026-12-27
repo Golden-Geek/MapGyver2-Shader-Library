@@ -13,6 +13,7 @@ Use any Picture, Video, Shared Texture, or rendered Media channel as an input.
 | Calibration | Alignment Grid | Square grid, center crosshair, and image border |
 | Calibration | Signal Bars | Primary and secondary color bars and a grayscale ramp |
 | Patterns | Checker Drift | Moving checker tiles with adjustable grout and angle |
+| Patterns | Desert Highway | A winding road through sand, mesas, and saguaros beneath a striped sunset |
 | Patterns | Dot Lattice | A traveling size wave across a dot grid |
 | Patterns | Halftone Signal | Monochrome dot-screen waves with an inverted disc |
 | Patterns | Ink Interference | Black-and-white curved-line interference and crosshatching |
@@ -23,7 +24,7 @@ Use any Picture, Video, Shared Texture, or rendered Media channel as an input.
 | Patterns | Prism Shards | Faceted glass bends around a movable light |
 | Patterns | Prism Tiles | Triangles with independently cycling colors |
 | Patterns | Prism Vault | A polygon tunnel with beveled ribs and twisting light rails |
-| Patterns | Ribbon Terrain | Wireframe hills, a central road, a striped sunset, and a steerable camera |
+| Patterns | Ribbon Terrain | Continuous wireframe hills with a configurable flat center and steerable camera |
 | Patterns | Spectral Bloom | Twisting neon petals and nested bands |
 | Patterns | Stripe Loom | Traveling adjustable stripes, also usable as an alpha mask |
 | Patterns | Velvet Magnets | Magnetic threads weave around two movable poles |
@@ -73,10 +74,15 @@ Transparent areas have no influence. With the slot empty, the plexus runs on its
 Raise **Scatter** to loosen the regular network. Use **Noise / Turbulence**, **Frequency**,
 and **Speed** to bend and animate the field independently of its density.
 
-In **Ribbon Terrain**, use **Camera** for yaw, pitch, roll, height, lateral and forward
-position, and focal length. Adjust **Road** for the center route, curves, and dashed
-markings. **Depth of Field** controls the focus distance and how much the lines soften
-in front of and behind that distance.
+In **Ribbon Terrain**, **Flat Center** sets the width, lateral position, height, and shoulder
+blend of the level section. The ridge lines and crosswires continue across it. Set **Width**
+to zero for hills across the frame. **Foreground** and **Horizon** color alpha control
+terrain opacity from near to far. **Sky** and **Sun / Color** control their own alpha.
+Use **Camera** for yaw, pitch, roll, height, position, and focal length. **Depth of Field**
+softens lines in front of and behind the focus distance.
+
+**Desert Highway** has the marked road, with its own width, curve, and dash spacing. **Desert**
+controls the mesa skyline, the sand texture, and the foreground saguaros.
 
 In **Liquid Alloy**, try increasing **Drops / Count**, lowering **Size**, and raising
 **Motion / Turbulence** for a dispersed swarm. **Film / Bands** and **Thickness** shape the

@@ -3,7 +3,7 @@
   "CREDIT": "Golden Geek",
   "LABEL": "Ribbon Terrain",
   "CATEGORIES": ["Patterns"],
-  "DESCRIPTION": "A retro road through luminous wireframe hills. Steer the camera, frame a striped sunset, and choose a depth-of-field focus distance.",
+  "DESCRIPTION": "Luminous wireframe hills with a configurable flat center. Steer the camera, soften depth with focus, and set terrain opacity with the color alpha channels.",
   "INPUTS": [
     {"NAME":"layers","LABEL":"Terrain/Ridges","TYPE":"long","DEFAULT":30,"MIN":5,"MAX":96},
     {"NAME":"relief","LABEL":"Terrain/Relief","TYPE":"float","DEFAULT":0.22,"MIN":0,"MAX":0.85},
@@ -13,15 +13,13 @@
     {"NAME":"range","LABEL":"Terrain/View Distance","TYPE":"float","DEFAULT":55,"MIN":12,"MAX":150},
     {"NAME":"lineWidth","LABEL":"Lines/Ridge Width","TYPE":"float","DEFAULT":0.0014,"MIN":0.0004,"MAX":0.006},
     {"NAME":"crosswires","LABEL":"Lines/Crosswires","TYPE":"long","DEFAULT":12,"MIN":0},
+    {"NAME":"wireWidth","LABEL":"Lines/Crosswire Width","TYPE":"float","DEFAULT":0.0018,"MIN":0.0002,"MAX":0.009},
+    {"NAME":"wireGain","LABEL":"Lines/Crosswire Brightness","TYPE":"float","DEFAULT":0.82,"MIN":0,"MAX":2},
     {"NAME":"glow","LABEL":"Lines/Glow","TYPE":"float","DEFAULT":0.7,"MIN":0,"MAX":1.5},
-    {"NAME":"roadEnabled","LABEL":"Road/Show Road","TYPE":"bool","DEFAULT":true},
-    {"NAME":"roadWidth","LABEL":"Road/Width","TYPE":"float","DEFAULT":1.55,"MIN":0.32,"MAX":4.5},
-    {"NAME":"roadCurve","LABEL":"Road/Curve","TYPE":"float","DEFAULT":0.37,"MIN":-2.6,"MAX":2.6},
-    {"NAME":"shoulder","LABEL":"Road/Shoulder","TYPE":"float","DEFAULT":0.46,"MIN":0.08,"MAX":1.9},
-    {"NAME":"laneMarkers","LABEL":"Road/Center Markings","TYPE":"bool","DEFAULT":true},
-    {"NAME":"dashSpacing","LABEL":"Road/Dash Spacing","TYPE":"float","DEFAULT":2.5,"MIN":0.25,"MAX":12},
-    {"NAME":"roadColor","LABEL":"Road/Asphalt","TYPE":"color","DEFAULT":[0.035,0.016,0.065,1]},
-    {"NAME":"markColor","LABEL":"Road/Markings","TYPE":"color","DEFAULT":[1,0.59,0.22,1]},
+    {"NAME":"flatWidth","LABEL":"Flat Center/Width","TYPE":"float","DEFAULT":1.70,"MIN":0,"MAX":12},
+    {"NAME":"flatCenter","LABEL":"Flat Center/Lateral Position","TYPE":"float","DEFAULT":0,"MIN":-5,"MAX":5},
+    {"NAME":"flatHeight","LABEL":"Flat Center/Height","TYPE":"float","DEFAULT":0,"MIN":-1.6,"MAX":1.6},
+    {"NAME":"flatFade","LABEL":"Flat Center/Shoulder Blend","TYPE":"float","DEFAULT":0.58,"MIN":0.025,"MAX":3.2},
     {"NAME":"horizon","LABEL":"Camera/Horizon","TYPE":"float","DEFAULT":0.64,"MIN":0.15,"MAX":0.9},
     {"NAME":"cameraHeight","LABEL":"Camera/Height","TYPE":"float","DEFAULT":1.35,"MIN":0.30,"MAX":5.5},
     {"NAME":"cameraX","LABEL":"Camera/Lateral Position","TYPE":"float","DEFAULT":0,"MIN":-5,"MAX":5},
@@ -50,8 +48,14 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Golden Geek
 
-float roadCenter(float z) {
-    return roadCurve * (sin(0.21 * z) + 0.32 * sin(0.46 * z));
+float terrainHeight(float x, float z, float t) {
+    float wave = frequency * 0.82 * x + 0.58 * z - 0.63 * t;
+    float detail = roughness * sin(1.73 * wave - 0.57 * z + 0.34 * t);
+    float shape = 0.47 * sin(wave) + 0.32 * cos(1.34 * x - 0.26 * z) + 0.28 * detail;
+    float altitude = relief * (1.57 + 2.85 * shape);
+    float shoulderDistance = abs(x - flatCenter) - 0.5 * flatWidth;
+    float hills = flatWidth > 0.0 ? smoothstep(0.0, flatFade, shoulderDistance) : 1.0;
+    return mix(flatHeight, altitude, hills);
 }
 
 float circleOfConfusion(float depth) {
@@ -79,11 +83,11 @@ void main() {
     lens = vec2(cos(rotation) * lens.x - sin(rotation) * lens.y,
                 sin(rotation) * lens.x + cos(rotation) * lens.y);
     vec3 ray = focalLength * forward + lens.x * side + lens.y * up;
-    float roadStart = cameraZ + 3.2 * t;
-    float originX = roadCenter(roadStart) + cameraX;
+    float terrainStart = cameraZ + 3.2 * t;
 
     float haze = exp(-7.0 * abs(ray.y / focalLength));
-    vec3 rgb = sky.rgb * (0.73 + 0.27 * uv.y) + 0.30 * farLight.rgb * haze;
+    vec3 atmosphere = sky.rgb * (0.73 + 0.27 * uv.y) + 0.30 * farLight.rgb * haze;
+    vec4 background = vec4(atmosphere * sky.a, sky.a);
     vec2 sunLoc = lens - vec2((sunPosition.x - 0.5) * aspect - 0.55 * sin(heading),
                              sunPosition.y - horizon - 0.63 * sin(tilt));
     if (sunSize > 0.0) {
@@ -97,70 +101,61 @@ void main() {
             float band = smoothstep(gap - bandFrequency * pixel, gap + bandFrequency * pixel, fract(rows));
             stripe = mix(band, 1.0 - gap, smoothstep(0.26, 0.96, bandFrequency * pixel));
         }
-        rgb += 0.17 * sunTint.rgb * exp(-4.0 * distanceToSun / sunSize);
         vec3 sunlight = mix(sunTint.rgb * 0.65, min(vec3(1.0), 0.55 + sunTint.rgb), smoothstep(-sunSize, sunSize, sunLoc.y));
-        rgb = mix(rgb, sunlight, disc * stripe);
+        float corona = 0.17 * exp(-4.0 * distanceToSun / sunSize);
+        float sunlightAlpha = sunTint.a * max(corona, disc * stripe);
+        background = vec4(sunlight * sunlightAlpha, sunlightAlpha) + background * (1.0 - sunlightAlpha);
     }
 
+    vec4 terrain = vec4(0.0);
     if (ray.z > 0.025) {
-        if (roadEnabled && ray.y < -0.003) {
-            float travel = -cameraHeight / ray.y;
-            float depth = travel * ray.z;
-            float z = depth + roadStart;
-            float offset = originX + travel * ray.x - roadCenter(z);
-            float projected = focalLength / max(travel, 0.65);
-            float blur = circleOfConfusion(depth);
-            float aa = pixel + blur;
-            float coverage = (1.0 - smoothstep(-aa, aa, (abs(offset) - 0.5 * roadWidth) * projected))
-                             * (1.0 - smoothstep(0.69 * range, range, depth));
-            float sideLine = stroke((abs(offset) - 0.463 * roadWidth) * projected, 1.65 * lineWidth, aa);
-            float band = fract(z / dashSpacing + 0.13);
-            float dashAA = min(0.48, pixel * travel * travel / (dashSpacing * cameraHeight * focalLength));
-            float dash = smoothstep(0.07 - dashAA, 0.07 + dashAA, band)
-                       * (1.0 - smoothstep(0.52 - dashAA, 0.52 + dashAA, band));
-            dash = mix(dash, 0.45, smoothstep(0.20, 0.48, dashAA));
-            float centerLine = laneMarkers ? dash * stroke(offset * projected, 2.2 * lineWidth, aa) : 0.0;
-            vec3 asphalt = roadColor.rgb * (0.76 + 0.24 * exp(-0.15 * depth));
-            asphalt += markColor.rgb * (0.83 * sideLine + 0.9 * centerLine);
-            rgb = mix(rgb, asphalt, coverage);
-        }
-
-        float previous = 1.0;
+        // A ray crosses a strip where its height changes from above the surface to
+        // below it. Use that intersection for both directions of the same mesh.
+        float horizontal = ray.x / ray.z;
+        float vertical = ray.y / ray.z;
+        float nearPlane = max(0.13, cameraHeight * focalLength / (horizon + 0.21
+                         + max(0.0, -forward.y) * focalLength + 0.70 * aspect * abs(sin(rotation))));
+        float priorDepth = nearPlane;
+        float priorHeight = cameraHeight + nearPlane * vertical
+                          - terrainHeight(cameraX + nearPlane * horizontal, terrainStart + nearPlane, t);
         float count = float(layers - 1);
-        for (int i = 0; i < 96; ++i) {
+        for (int i = 1; i < 96; ++i) {
             if (i >= layers) break;
-            float slice = float(i) / count;
-            float depth = 1.0 / mix(1.0 / range, 1.0 / 1.05, pow(slice, perspective));
-            float projected = focalLength * ray.z / depth;
-            float z = depth + roadStart;
-            float x = originX + depth * ray.x / ray.z;
-            float roadDistance = abs(x - roadCenter(z)) - 0.5 * roadWidth;
-            float land = roadEnabled ? smoothstep(-pixel, pixel, roadDistance * projected) : 1.0;
-            float rise = roadEnabled ? smoothstep(0.0, shoulder, roadDistance) : 1.0;
-            float wave = frequency * 0.82 * x + 0.58 * z - 0.63 * t;
-            float detail = roughness * sin(1.73 * wave - 0.57 * z + 0.34 * t);
-            float shape = 0.47 * sin(wave) + 0.32 * cos(1.34 * x - 0.26 * z) + 0.28 * detail;
-            float altitude = rise * relief * (1.57 + 2.85 * shape);
-            float d = (cameraHeight + depth * ray.y / ray.z - altitude) * projected;
-            float blur = circleOfConfusion(depth);
-            float aa = pixel + blur;
-            float width = lineWidth * mix(0.56, 1.32, slice);
-            float wire = 0.0;
-            if (crosswires > 0 && i > 0) {
-                float rate = float(crosswires) * 0.26;
-                float wireDistance = abs(fract(x * rate + 0.5) - 0.5) * projected / rate;
-                float resolved = 1.0 - smoothstep(0.28, 1.0, rate * aa / max(projected, 0.0001));
-                wire = stroke(wireDistance, width * 0.65, aa) * resolved
-                     * smoothstep(0.0, aa, previous) * (1.0 - smoothstep(0.0, aa, d));
+            float slice = 1.0 - float(i) / count;
+            float depth = 1.0 / mix(1.0 / range, 1.0 / nearPlane, pow(slice, perspective));
+            float height = cameraHeight + depth * vertical
+                         - terrainHeight(cameraX + depth * horizontal, terrainStart + depth, t);
+            if ((priorHeight >= 0.0 && height < 0.0) || (i == 1 && priorHeight < 0.0 && height <= 0.0)) {
+                float phaseInStrip = clamp(priorHeight / max(priorHeight - height, 0.00001), 0.0, 1.0);
+                float hit = mix(priorDepth, depth, phaseInStrip);
+                float projected = focalLength * ray.z / hit;
+                float x = cameraX + hit * horizontal;
+                float aa = pixel + circleOfConfusion(hit);
+                float width = lineWidth * mix(0.73, 1.26, slice);
+                float distanceToRidge = min(abs(priorHeight) / priorDepth, abs(height) / depth)
+                                      * focalLength * ray.z;
+                float ridge = stroke(distanceToRidge, width, aa);
+                float halo = exp(-distanceToRidge / (3.4 * width + aa)) * width / (width + aa);
+                float wire = 0.0;
+                if (crosswires > 0) {
+                    float rate = float(crosswires) * 0.26;
+                    float wireDistance = abs(fract(x * rate + 0.5) - 0.5) * projected / rate;
+                    float resolved = 1.0 - smoothstep(0.30, 0.90, rate * aa / max(projected, 0.0001));
+                    wire = stroke(wireDistance, wireWidth, aa) * resolved;
+                }
+
+                vec4 light = mix(nearLight, farLight, smoothstep(1.6, 25.0, hit));
+                float fog = exp(-1.5 * hit / range);
+                vec3 face = mix(sky.rgb * 0.32, light.rgb * 0.12, 0.48 + 0.28 * haze);
+                vec3 rgb = mix(atmosphere * 0.75, face, fog)
+                         + light.rgb * fog * (0.93 * ridge + wireGain * wire + 0.59 * glow * halo);
+                terrain += vec4(clamp(rgb, 0.0, 1.0), 1.0) * (light.a * (1.0 - terrain.a));
+                if (terrain.a >= 1.0) break;
             }
-            vec3 light = mix(nearLight.rgb, farLight.rgb, smoothstep(1.6, 25.0, depth));
-            vec3 face = mix(sky.rgb * 0.33, light * 0.12, 0.45 + 0.31 * haze);
-            float fog = exp(-1.5 * depth / range);
-            float halo = exp(-abs(d) / (3.8 * width + aa)) * width / (width + aa);
-            rgb = mix(rgb, face, land * (1.0 - smoothstep(-aa, aa, d)) * fog);
-            rgb += light * land * fog * (0.97 * stroke(d, width, aa) + 0.59 * wire + 0.61 * glow * halo);
-            previous = d;
+            priorDepth = depth;
+            priorHeight = height;
         }
     }
-    gl_FragColor = vec4(clamp(rgb, 0.0, 1.0), 1.0);
+    vec4 composite = terrain + background * (1.0 - terrain.a);
+    gl_FragColor = vec4(clamp(composite.rgb / max(composite.a, 0.00001), 0.0, 1.0), composite.a);
 }
