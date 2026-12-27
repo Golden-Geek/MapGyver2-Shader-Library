@@ -1,0 +1,54 @@
+# MapGyver 2 Shader Library
+
+Open **Shader Library**, select **MapGyver**, and drag a shader into **Medias** or a media folder.
+The project embeds its own editable copy. Shader controls appear in the Shader channel Inspector.
+For effects, open **Channels → Textures** on the Shader channel and bind media in the order below.
+Use any Picture, Video, Shared Texture, or rendered Media channel as an input.
+
+## Shaders
+
+| Category | Shader | Use |
+|---|---|---|
+| Calibration | Alignment Grid | Square grid, center crosshair, and image border |
+| Calibration | Signal Bars | Primary and secondary color bars and a grayscale ramp |
+| Patterns | Checker Drift | Moving checker tiles with adjustable grout and angle |
+| Patterns | Dot Lattice | A traveling size wave across a dot grid |
+| Patterns | Orbit Rings | Expanding or contracting concentric bands |
+| Patterns | Palette Sweep | A rotating three-color gradient |
+| Patterns | Prism Tiles | Triangles with independently cycling colors |
+| Patterns | Stripe Loom | Traveling adjustable stripes, also usable as an alpha mask |
+| Organic | Caustic Weave | Intersecting refracted light filaments |
+| Organic | Contour Flow | Moving topographic lines and a tinted underlay |
+| Organic | Drift Clouds | Soft layered noise with variable detail and contrast |
+
+| Shader | Texture 0 | Texture 1 | Texture 2 | Use |
+|---|---|---|---|---|
+| Channel Prism | Source | | | Animated RGB separation |
+| Flow Warp | Source | | | Traveling waves displace a still or live feed |
+| Kaleido Mirror | Source | | | Rotating kaleidoscope with movable origin |
+| Luma Dissolve | Source A | Source B | Optional mask | Dissolve by mask luminance. Leaving Texture 2 empty uses a horizontal ramp. |
+| Vector Displace | Source | Vector map | | Red drives X displacement and green drives Y. Mid-gray is neutral and alpha controls strength. |
+| Echo Trails | Source | | | Persistent luminance-gated trails. Try an animated high-contrast source. |
+| Orbit Memory | Source | Optional vector map | | Persistent rotation, zoom and advection. Try Stripe Loom as the source and Drift Clouds as the map. |
+
+For **Echo Trails** and **Orbit Memory**, adjust **Half Life** to change how long history lasts.
+To reset the stored image, enable **Clear History** for a rendered frame and turn it off again.
+Raise **Luma Gate** on Echo Trails to isolate streaks from a bright moving subject over a dark background.
+
+The collection takes cues from the categories in [MadMapper's factory materials and generators](https://madmapper.com/files/01-Introduction%20to%20the%20User%20Interface.pdf#page=5).
+All shaders in this repository are original and released under the [MIT License](./LICENSE).
+
+## Publish a change
+
+Add or edit a self-contained ISF v2 file in `shaders/`. Use a stable lowercase kebab-case
+filename and set `LABEL`, `DESCRIPTION`, `CATEGORIES`, and `INPUTS` in the leading JSON
+header. List image inputs in binding order. For persistent effects, declare the history pass
+as a named persistent target, then use an untargeted final pass.
+
+Generate and check the catalog with Node.js. Commit the ISF sources and `catalog.json` together
+on `main`. MapGyver's Refresh button reads the new catalog once GitHub serves the updated snapshot.
+
+```sh
+node tools/build-catalog.mjs
+node tools/build-catalog.mjs --check
+```
