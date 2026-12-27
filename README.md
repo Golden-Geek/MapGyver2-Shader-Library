@@ -1,6 +1,6 @@
 # MapGyver 2 Shader Library
 
-Open **Shader Library**, select **MapGyver**, and drag a shader into **Medias** or a media folder.
+Open **Shader Library**, select **Official**, and drag a shader into **Medias** or a media folder.
 Use **Shader catalog grid view** to browse the rendered previews.
 The project embeds its own editable copy. Shader controls appear in the Shader channel Inspector.
 For effects, open **Channels → Textures** on the Shader channel and bind media in the order below.
@@ -14,13 +14,21 @@ Use any Picture, Video, Shared Texture, or rendered Media channel as an input.
 | Calibration | Signal Bars | Primary and secondary color bars and a grayscale ramp |
 | Patterns | Checker Drift | Moving checker tiles with adjustable grout and angle |
 | Patterns | Dot Lattice | A traveling size wave across a dot grid |
+| Patterns | Halftone Signal | Monochrome dot-screen waves with an inverted disc |
+| Patterns | Ink Interference | Black-and-white curved-line interference and crosshatching |
+| Patterns | Iso Kinetics | Isometric tiles with traveling face insets |
 | Patterns | Orbit Rings | Expanding or contracting concentric bands |
 | Patterns | Palette Sweep | A rotating three-color gradient |
 | Patterns | Prism Tiles | Triangles with independently cycling colors |
+| Patterns | Ribbon Terrain | Perspective ridges and crosswires with two-tone glow |
+| Patterns | Spectral Bloom | Twisting neon petals and nested bands |
 | Patterns | Stripe Loom | Traveling adjustable stripes, also usable as an alpha mask |
 | Organic | Caustic Weave | Intersecting refracted light filaments |
 | Organic | Contour Flow | Moving topographic lines and a tinted underlay |
 | Organic | Drift Clouds | Soft layered noise with variable detail and contrast |
+| Organic | Liquid Alloy | Polished metaballs that merge, with optional transparent surroundings |
+| Organic | Vortex Dye | Moving eddies that stretch dye into marbled filaments |
+| Organic | Wave Tank | Damped ripple interference with adjustable surface lighting |
 
 | Shader | First input | Second input | Third input | Use |
 |---|---|---|---|---|
@@ -36,7 +44,11 @@ For **Echo Trails** and **Orbit Memory**, adjust **Half Life** to change how lon
 To reset the stored image, enable **Clear History** for a rendered frame and turn it off again.
 Raise **Luma Gate** on Echo Trails to isolate streaks from a bright moving subject over a dark background.
 
+For generators with a **Phase** control, set **Motion / Speed** to zero to hold the pattern.
+Adjust **Phase** to choose a still or animate it from the timeline.
+
 The collection takes cues from the categories in [MadMapper's factory materials and generators](https://madmapper.com/files/01-Introduction%20to%20the%20User%20Interface.pdf#page=5).
+Ribbon Terrain takes inspiration from the [Line Scape generator in Resolume](https://resolume.com/support/en/6/sources).
 All shaders in this repository are original and released under the [MIT License](./LICENSE).
 
 ## Publish a change
