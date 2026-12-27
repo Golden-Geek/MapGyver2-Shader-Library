@@ -17,18 +17,23 @@ Use any Picture, Video, Shared Texture, or rendered Media channel as an input.
 | Patterns | Halftone Signal | Monochrome dot-screen waves with an inverted disc |
 | Patterns | Ink Interference | Black-and-white curved-line interference and crosshatching |
 | Patterns | Iso Kinetics | Isometric tiles with traveling face insets |
+| Patterns | Orbit Etude | Satellites travel along elliptical tracks around an interactive center |
 | Patterns | Orbit Rings | Expanding or contracting concentric bands |
 | Patterns | Palette Sweep | A rotating three-color gradient |
+| Patterns | Prism Shards | Faceted glass bends around a movable light |
 | Patterns | Prism Tiles | Triangles with independently cycling colors |
 | Patterns | Prism Vault | A polygon tunnel with beveled ribs and twisting light rails |
 | Patterns | Ribbon Terrain | Perspective ridges and crosswires with two-tone glow |
 | Patterns | Spectral Bloom | Twisting neon petals and nested bands |
 | Patterns | Stripe Loom | Traveling adjustable stripes, also usable as an alpha mask |
+| Patterns | Velvet Magnets | Magnetic threads weave around two movable poles |
 | Organic | Caustic Weave | Intersecting refracted light filaments |
 | Organic | Contour Flow | Moving topographic lines and a tinted underlay |
 | Organic | Contour Plexus | A drifting network with optional texture influence |
 | Organic | Drift Clouds | Soft layered noise with variable detail and contrast |
 | Organic | Liquid Alloy | Polished metaballs that merge, with optional transparent surroundings |
+| Organic | Mycelium Run | An organic worm tunnel with bending folds and luminous veins |
+| Organic | Ripple Glass | Two interactive wave sources refract the liquid surface |
 | Organic | Vortex Dye | Moving eddies that stretch dye into marbled filaments |
 | Organic | Wave Tank | Damped ripple interference with adjustable surface lighting |
 
@@ -44,6 +49,7 @@ Use any Picture, Video, Shared Texture, or rendered Media channel as an input.
 | Vector Displace | Source Image | Vector Map | | Red drives X displacement and green drives Y. Mid-gray is neutral and alpha controls strength. |
 | Afterimage Silk | Silhouette Input | | | Body outlines pull colored, curling ribbons through time |
 | Echo Trails | Source Image | | | Persistent luminance-gated trails. Try an animated high-contrast source. |
+| Ember Draw | | | | Paint glowing strokes that cool, curl, and drift |
 | Footfall Ripples | Silhouette Input | | | Changes in the silhouette send waves through a simulated water surface |
 | Motion Matte | Camera Image | Optional Clean Plate | | Extract a soft white-on-transparent foreground matte from a fixed camera |
 | Orbit Memory | Source Image | Optional Flow Map | | Persistent rotation, zoom and advection. Try Stripe Loom as the source and Drift Clouds as the map. |
@@ -74,6 +80,15 @@ Bind **Motion Matte** to **Silhouette Input** in **Afterimage Silk**, **Silhouet
 normalized grayscale depth feed directly. Use **Invert Luma** for dark subjects on a light
 background. Enable **Use Alpha Only** for a feed with an alpha cutout whose colors should be
 ignored. A white subject on black works with the defaults.
+
+### Mouse and touch
+
+Open the **Shader Editor** for Mycelium Run, Ripple Glass, Velvet Magnets, Prism Shards,
+Orbit Etude, or Ember Draw. Drag on the image to steer. With the canvas focused, use the
+arrow keys to move the point, hold **Shift** for larger steps, or press **Home** to center it.
+The host updates **Interaction / Pointer Position** while you drag and records the drag as
+one undoable edit. You can also set or animate that Point2D parameter in the Inspector.
+In Ember Draw, enable **Clear Drawing** for a rendered frame and turn it off to start fresh.
 
 The collection takes cues from the categories in [MadMapper's factory materials and generators](https://madmapper.com/files/01-Introduction%20to%20the%20User%20Interface.pdf#page=5).
 Ribbon Terrain takes inspiration from the [Line Scape generator in Resolume](https://resolume.com/support/en/6/sources).
