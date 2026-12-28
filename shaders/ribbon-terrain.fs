@@ -3,47 +3,48 @@
   "CREDIT": "Golden Geek",
   "LABEL": "Ribbon Terrain",
   "CATEGORIES": ["Patterns"],
-  "DESCRIPTION": "Fly through two-sided wireframe hills with a configurable flat center. Set travel and wave motion independently, steer the camera, and soften depth with focus.",
+  "DESCRIPTION": "Fly through two-sided wireframe hills with a configurable flat center and independently colored crosswires. Set travel and wave motion independently, steer the camera, and soften depth with focus.",
   "INPUTS": [
-    {"NAME":"layers","LABEL":"Terrain/Ridges","TYPE":"long","DEFAULT":30,"MIN":5,"MAX":96},
-    {"NAME":"relief","LABEL":"Terrain/Relief","TYPE":"float","DEFAULT":0.22,"MIN":0,"MAX":0.85},
-    {"NAME":"frequency","LABEL":"Terrain/Frequency","TYPE":"float","DEFAULT":2.5,"MIN":0.5,"MAX":12},
-    {"NAME":"perspective","LABEL":"Terrain/Perspective","TYPE":"float","DEFAULT":1.32,"MIN":0.65,"MAX":2.2},
-    {"NAME":"roughness","LABEL":"Terrain/Roughness","TYPE":"float","DEFAULT":0.38,"MIN":0,"MAX":1.5},
-    {"NAME":"range","LABEL":"Terrain/View Distance","TYPE":"float","DEFAULT":55,"MIN":12,"MAX":150},
-    {"NAME":"lineWidth","LABEL":"Lines/Ridge Width","TYPE":"float","DEFAULT":0.0014,"MIN":0.0004,"MAX":0.006},
+    {"NAME":"layers","LABEL":"Terrain/Ridges","TYPE":"long","DEFAULT":30,"MIN":2,"MAX":256},
+    {"NAME":"relief","LABEL":"Terrain/Relief","TYPE":"float","DEFAULT":0.22,"MIN":0,"MAX":4},
+    {"NAME":"frequency","LABEL":"Terrain/Frequency","TYPE":"float","DEFAULT":2.5,"MIN":0.075,"MAX":48},
+    {"NAME":"perspective","LABEL":"Terrain/Perspective","TYPE":"float","DEFAULT":1.32,"MIN":0.12,"MAX":7.5},
+    {"NAME":"roughness","LABEL":"Terrain/Roughness","TYPE":"float","DEFAULT":0.38,"MIN":0,"MAX":5},
+    {"NAME":"range","LABEL":"Terrain/View Distance","TYPE":"float","DEFAULT":55,"MIN":4,"MAX":420},
+    {"NAME":"lineWidth","LABEL":"Lines/Ridge Width","TYPE":"float","DEFAULT":0.0014,"MIN":0,"MAX":0.035},
     {"NAME":"crosswires","LABEL":"Lines/Crosswires","TYPE":"long","DEFAULT":12,"MIN":0},
-    {"NAME":"wireWidth","LABEL":"Lines/Crosswire Width","TYPE":"float","DEFAULT":0.0018,"MIN":0.0002,"MAX":0.009},
-    {"NAME":"wireGain","LABEL":"Lines/Crosswire Brightness","TYPE":"float","DEFAULT":0.82,"MIN":0,"MAX":2},
-    {"NAME":"glow","LABEL":"Lines/Glow","TYPE":"float","DEFAULT":0.7,"MIN":0,"MAX":1.5},
-    {"NAME":"flatWidth","LABEL":"Flat Center/Width","TYPE":"float","DEFAULT":1.70,"MIN":0,"MAX":12},
-    {"NAME":"flatCenter","LABEL":"Flat Center/Lateral Position","TYPE":"float","DEFAULT":0,"MIN":-5,"MAX":5},
-    {"NAME":"flatHeight","LABEL":"Flat Center/Height","TYPE":"float","DEFAULT":0,"MIN":-1.6,"MAX":1.6},
-    {"NAME":"flatFade","LABEL":"Flat Center/Shoulder Blend","TYPE":"float","DEFAULT":0.58,"MIN":0.025,"MAX":3.2},
-    {"NAME":"horizon","LABEL":"Camera/Horizon","TYPE":"float","DEFAULT":0.64,"MIN":0.15,"MAX":0.9},
-    {"NAME":"cameraHeight","LABEL":"Camera/Height","TYPE":"float","DEFAULT":1.35,"MIN":0.30,"MAX":5.5},
-    {"NAME":"cameraX","LABEL":"Camera/Lateral Position","TYPE":"float","DEFAULT":0,"MIN":-5,"MAX":5},
-    {"NAME":"cameraZ","LABEL":"Camera/Forward Position","TYPE":"float","DEFAULT":0,"MIN":-50,"MAX":50},
-    {"NAME":"yaw","LABEL":"Camera/Yaw (deg)","TYPE":"float","DEFAULT":0,"MIN":-60,"MAX":60},
-    {"NAME":"pitch","LABEL":"Camera/Pitch (deg)","TYPE":"float","DEFAULT":0,"MIN":-35,"MAX":35},
-    {"NAME":"roll","LABEL":"Camera/Roll (deg)","TYPE":"float","DEFAULT":0,"MIN":-80,"MAX":80},
-    {"NAME":"focalLength","LABEL":"Camera/Focal Length","TYPE":"float","DEFAULT":1.08,"MIN":0.45,"MAX":2.7},
-    {"NAME":"focusDistance","LABEL":"Depth of Field/Focus Distance","TYPE":"float","DEFAULT":5.5,"MIN":0.75,"MAX":65},
-    {"NAME":"aperture","LABEL":"Depth of Field/Aperture","TYPE":"float","DEFAULT":0.022,"MIN":0,"MAX":0.49},
-    {"NAME":"blurLimit","LABEL":"Depth of Field/Blur Limit","TYPE":"float","DEFAULT":0.025,"MIN":0.002,"MAX":0.15},
-    {"NAME":"sunSize","LABEL":"Sun/Size","TYPE":"float","DEFAULT":0.109,"MIN":0,"MAX":0.30},
-    {"NAME":"sunPosition","LABEL":"Sun/Position","TYPE":"point2D","DEFAULT":[0.5,0.75],"MIN":[0,0],"MAX":[1,1]},
+    {"NAME":"wireWidth","LABEL":"Lines/Crosswire Width","TYPE":"float","DEFAULT":0.0018,"MIN":0,"MAX":0.05},
+    {"NAME":"wireGain","LABEL":"Lines/Crosswire Brightness","TYPE":"float","DEFAULT":0.82,"MIN":0,"MAX":12},
+    {"NAME":"glow","LABEL":"Lines/Glow","TYPE":"float","DEFAULT":0.7,"MIN":0,"MAX":9},
+    {"NAME":"flatWidth","LABEL":"Flat Center/Width","TYPE":"float","DEFAULT":1.70,"MIN":0,"MAX":72},
+    {"NAME":"flatCenter","LABEL":"Flat Center/Lateral Position","TYPE":"float","DEFAULT":0,"MIN":-65,"MAX":65},
+    {"NAME":"flatHeight","LABEL":"Flat Center/Height","TYPE":"float","DEFAULT":0,"MIN":-18,"MAX":18},
+    {"NAME":"flatFade","LABEL":"Flat Center/Shoulder Blend","TYPE":"float","DEFAULT":0.58,"MIN":0.005,"MAX":24},
+    {"NAME":"horizon","LABEL":"Camera/Horizon","TYPE":"float","DEFAULT":0.64,"MIN":-0.65,"MAX":1.65},
+    {"NAME":"cameraHeight","LABEL":"Camera/Height","TYPE":"float","DEFAULT":1.35,"MIN":-30,"MAX":55},
+    {"NAME":"cameraX","LABEL":"Camera/Lateral Position","TYPE":"float","DEFAULT":0,"MIN":-120,"MAX":120},
+    {"NAME":"cameraZ","LABEL":"Camera/Forward Position","TYPE":"float","DEFAULT":0,"MIN":-350,"MAX":350},
+    {"NAME":"yaw","LABEL":"Camera/Yaw (deg)","TYPE":"float","DEFAULT":0,"MIN":-180,"MAX":180},
+    {"NAME":"pitch","LABEL":"Camera/Pitch (deg)","TYPE":"float","DEFAULT":0,"MIN":-90,"MAX":90},
+    {"NAME":"roll","LABEL":"Camera/Roll (deg)","TYPE":"float","DEFAULT":0,"MIN":-180,"MAX":180},
+    {"NAME":"focalLength","LABEL":"Camera/Focal Length","TYPE":"float","DEFAULT":1.08,"MIN":0.15,"MAX":8},
+    {"NAME":"focusDistance","LABEL":"Depth of Field/Focus Distance","TYPE":"float","DEFAULT":5.5,"MIN":0.12,"MAX":320},
+    {"NAME":"aperture","LABEL":"Depth of Field/Aperture","TYPE":"float","DEFAULT":0.022,"MIN":0,"MAX":3.5},
+    {"NAME":"blurLimit","LABEL":"Depth of Field/Blur Limit","TYPE":"float","DEFAULT":0.025,"MIN":0,"MAX":0.55},
+    {"NAME":"sunSize","LABEL":"Sun/Size","TYPE":"float","DEFAULT":0.109,"MIN":0,"MAX":1.4},
+    {"NAME":"sunPosition","LABEL":"Sun/Position","TYPE":"point2D","DEFAULT":[0.5,0.75],"MIN":[-1,-1],"MAX":[2,2]},
     {"NAME":"sunBands","LABEL":"Sun/Bands","TYPE":"long","DEFAULT":7,"MIN":0},
     {"NAME":"sunTint","LABEL":"Sun/Color","TYPE":"color","DEFAULT":[1,0.28,0.13,1]},
-    {"NAME":"speed","LABEL":"Motion/Wave Speed","TYPE":"float","DEFAULT":0.38,"MIN":-2,"MAX":2},
-    {"NAME":"phase","LABEL":"Motion/Phase","TYPE":"float","DEFAULT":0.8,"MIN":0,"MAX":6.283185},
-    {"NAME":"forwardSpeed","LABEL":"Motion/Forward Speed","TYPE":"float","DEFAULT":1.8,"MIN":-20,"MAX":20},
+    {"NAME":"speed","LABEL":"Motion/Wave Speed","TYPE":"float","DEFAULT":0.38,"MIN":-12,"MAX":12},
+    {"NAME":"phase","LABEL":"Motion/Phase","TYPE":"float","DEFAULT":0.8,"MIN":-75,"MAX":75},
+    {"NAME":"forwardSpeed","LABEL":"Motion/Forward Speed","TYPE":"float","DEFAULT":1.8,"MIN":-120,"MAX":120},
     {"NAME":"travelDirection","LABEL":"Motion/Travel Direction (deg)","TYPE":"float","DEFAULT":0,"MIN":-180,"MAX":180},
     {"NAME":"nearLight","LABEL":"Colors/Foreground","TYPE":"color","DEFAULT":[0.18,0.87,1,1]},
     {"NAME":"farLight","LABEL":"Colors/Horizon","TYPE":"color","DEFAULT":[1,0.23,0.54,1]},
+    {"NAME":"wireTint","LABEL":"Colors/Wire Color","TYPE":"color","DEFAULT":[0.18,0.87,1,1]},
     {"NAME":"sky","LABEL":"Colors/Sky","TYPE":"color","DEFAULT":[0.022,0.012,0.063,1]},
     {"NAME":"pointerPosition","LABEL":"Interaction/Pointer Position","TYPE":"point2D","DEFAULT":[0.5,0.5],"MIN":[0,0],"MAX":[1,1]},
-    {"NAME":"steering","LABEL":"Interaction/Steering Amount","TYPE":"float","DEFAULT":0.68,"MIN":0,"MAX":1}
+    {"NAME":"steering","LABEL":"Interaction/Steering Amount","TYPE":"float","DEFAULT":0.68,"MIN":0,"MAX":3}
   ]
 }*/
 
@@ -170,10 +171,14 @@ void main() {
     vec2 interval = terrainInterval(eye.y, ray.y);
     float priorDepth = interval.x;
     float priorGap = surfaceGap(eye, ray, priorDepth, t);
+    // Keep the normal tracing budget for the original ranges. Use more samples
+    // for the extended view distance or terrain detail, with a fixed upper bound.
+    float traceLoad = max(max(frequency / 12.0, roughness / 1.5), max(relief / 0.85, range / 150.0));
+    int traceSteps = int(clamp(96.0 * sqrt(traceLoad), 96.0, 224.0));
     // Trace from the first possible hit and shade only actual crossings, including
     // exits through the underside. The grid stays fixed in world coordinates.
-    for (int i = 1; i <= 96 && interval.x < interval.y; ++i) {
-        float fraction = float(i) / 96.0;
+    for (int i = 1; i <= traceSteps && interval.x < interval.y; ++i) {
+        float fraction = float(i) / float(traceSteps);
         float depth = mix(interval.x, interval.y, fraction * mix(0.045, 1.0, fraction * fraction));
         float gap = surfaceGap(eye, ray, depth, t);
         if ((priorGap < 0.0) != (gap < 0.0)) {
@@ -187,17 +192,18 @@ void main() {
             float ridgeResolved = 1.0 - smoothstep(0.30, 0.90, ridgeFrequency * aa);
             float ridge = stroke(ridgeDistance, width, aa) * ridgeResolved;
             float halo = exp(-ridgeDistance / (3.4 * width + aa)) * width / (width + aa) * ridgeResolved;
-            float wire = 0.0;
-            if (crosswires > 0) {
-                wire = gridLine(point.x, float(crosswires) * 0.26, footprint.x, wireWidth, aa);
-            }
-
             vec4 light = mix(nearLight, farLight, smoothstep(1.6, 25.0, hit));
             float fog = exp(-1.5 * hit / range);
             vec3 face = mix(sky.rgb * 0.32, light.rgb * 0.12, 0.48 + 0.28 * haze);
             vec3 rgb = mix(atmosphere * 0.75, face, fog)
-                     + light.rgb * fog * (0.93 * ridge + wireGain * wire + 0.59 * glow * halo);
-            terrain += vec4(clamp(rgb, 0.0, 1.0), 1.0) * (light.a * (1.0 - terrain.a));
+                     + light.rgb * fog * (0.93 * ridge + 0.59 * glow * halo);
+            vec4 surface = vec4(clamp(rgb, 0.0, 1.0) * light.a, light.a);
+            if (crosswires > 0 && wireGain > 0.0 && wireWidth > 0.0 && wireTint.a > 0.0) {
+                float wire = gridLine(point.x, float(crosswires) * 0.26, footprint.x, wireWidth, aa);
+                float wireAlpha = wireTint.a * clamp(wireGain * wire * fog, 0.0, 1.0);
+                surface = mix(surface, vec4(wireTint.rgb, 1.0), wireAlpha);
+            }
+            terrain += surface * (1.0 - terrain.a);
             if (terrain.a >= 1.0) break;
         }
         priorDepth = depth;

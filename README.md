@@ -105,9 +105,13 @@ In **Ribbon Terrain**, **Flat Center** sets the width, lateral position, height,
 blend of the level section. The ridge lines and crosswires continue across it. Set **Width**
 to zero for hills across the frame. **Ridges** and **Perspective** control the spacing of
 the ridge lines in depth. **Foreground** and **Horizon** color alpha control
-terrain opacity from near to far. **Sky** and **Sun / Color** control their own alpha.
+ridge and surface opacity from near to far. **Colors / Wire Color** sets the crosswires'
+color and alpha independently. Set **Crosswire Brightness** or **Wire Color** alpha to zero
+to hide the crosswires. **Sky** and **Sun / Color** control their own alpha.
 Use **Camera** for yaw, pitch, roll, height, position, and focal length. **Depth of Field**
-softens lines in front of and behind the focus distance.
+softens lines in front of and behind the focus distance. **Camera / Height** accepts negative
+values to view the terrain from underneath. **View Distance** reaches 420 terrain units, and
+**Ridges** reaches 256.
 **Motion / Forward Speed** moves the camera through the grid in terrain units per second.
 Negative values reverse travel. **Travel Direction** steers that movement in degrees.
 At zero degrees it follows the flat center toward the horizon, independently of camera yaw.
