@@ -24,7 +24,7 @@ Use any Picture, Video, Shared Texture, or rendered Media channel as an input.
 | Patterns | Prism Shards | Faceted glass bends around a movable light |
 | Patterns | Prism Tiles | Triangles with independently cycling colors |
 | Patterns | Prism Vault | A polygon tunnel with beveled ribs and twisting light rails |
-| Patterns | Ribbon Terrain | Continuous wireframe hills with a configurable flat center and steerable camera |
+| Patterns | Ribbon Terrain | Two-sided wireframe hills with a configurable flat center and steerable fly-through |
 | Patterns | Spectral Bloom | Twisting neon petals and nested bands |
 | Patterns | Stripe Loom | Traveling adjustable stripes, also usable as an alpha mask |
 | Patterns | Velvet Magnets | Magnetic threads weave around two movable poles |
@@ -65,7 +65,7 @@ For **Optical Flow Fluid**, bind a webcam, video, or animated Media to **Optical
 Source**. The built-in animated source runs when the slot is empty. **Preview / Index**
 selects the combined output (0), source (1), optical flow (2), or particles and tracers (3).
 
-For generators with a **Phase** control, set **Motion / Speed** to zero to hold the pattern.
+On most generators with a **Phase** control, set **Motion / Speed** to zero to hold the pattern.
 Adjust **Phase** to choose a still or animate it from the timeline.
 
 **Noise Field** starts with five layers of opaque grayscale simplex noise that slowly evolves
@@ -91,10 +91,15 @@ and **Speed** to bend and animate the field independently of its density.
 
 In **Ribbon Terrain**, **Flat Center** sets the width, lateral position, height, and shoulder
 blend of the level section. The ridge lines and crosswires continue across it. Set **Width**
-to zero for hills across the frame. **Foreground** and **Horizon** color alpha control
+to zero for hills across the frame. **Ridges** and **Perspective** control the spacing of
+the ridge lines in depth. **Foreground** and **Horizon** color alpha control
 terrain opacity from near to far. **Sky** and **Sun / Color** control their own alpha.
 Use **Camera** for yaw, pitch, roll, height, position, and focal length. **Depth of Field**
 softens lines in front of and behind the focus distance.
+**Motion / Forward Speed** moves the camera through the grid in terrain units per second.
+Negative values reverse travel. **Travel Direction** steers that movement in degrees.
+At zero degrees it follows the flat center toward the horizon, independently of camera yaw.
+**Wave Speed** controls how quickly the hills change shape. Set both speeds to zero for a still.
 
 **Desert Highway** has the marked road, with its own width, curve, and dash spacing. **Desert**
 controls the mesa skyline, the sand texture, and the foreground saguaros.

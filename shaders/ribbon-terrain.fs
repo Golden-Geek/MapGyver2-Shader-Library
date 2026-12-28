@@ -3,7 +3,7 @@
   "CREDIT": "Golden Geek",
   "LABEL": "Ribbon Terrain",
   "CATEGORIES": ["Patterns"],
-  "DESCRIPTION": "Luminous wireframe hills with a configurable flat center. Steer the camera, soften depth with focus, and set terrain opacity with the color alpha channels.",
+  "DESCRIPTION": "Fly through two-sided wireframe hills with a configurable flat center. Set travel and wave motion independently, steer the camera, and soften depth with focus.",
   "INPUTS": [
     {"NAME":"layers","LABEL":"Terrain/Ridges","TYPE":"long","DEFAULT":30,"MIN":5,"MAX":96},
     {"NAME":"relief","LABEL":"Terrain/Relief","TYPE":"float","DEFAULT":0.22,"MIN":0,"MAX":0.85},
@@ -35,8 +35,10 @@
     {"NAME":"sunPosition","LABEL":"Sun/Position","TYPE":"point2D","DEFAULT":[0.5,0.75],"MIN":[0,0],"MAX":[1,1]},
     {"NAME":"sunBands","LABEL":"Sun/Bands","TYPE":"long","DEFAULT":7,"MIN":0},
     {"NAME":"sunTint","LABEL":"Sun/Color","TYPE":"color","DEFAULT":[1,0.28,0.13,1]},
-    {"NAME":"speed","LABEL":"Motion/Speed","TYPE":"float","DEFAULT":0.38,"MIN":-2,"MAX":2},
+    {"NAME":"speed","LABEL":"Motion/Wave Speed","TYPE":"float","DEFAULT":0.38,"MIN":-2,"MAX":2},
     {"NAME":"phase","LABEL":"Motion/Phase","TYPE":"float","DEFAULT":0.8,"MIN":0,"MAX":6.283185},
+    {"NAME":"forwardSpeed","LABEL":"Motion/Forward Speed","TYPE":"float","DEFAULT":1.8,"MIN":-20,"MAX":20},
+    {"NAME":"travelDirection","LABEL":"Motion/Travel Direction (deg)","TYPE":"float","DEFAULT":0,"MIN":-180,"MAX":180},
     {"NAME":"nearLight","LABEL":"Colors/Foreground","TYPE":"color","DEFAULT":[0.18,0.87,1,1]},
     {"NAME":"farLight","LABEL":"Colors/Horizon","TYPE":"color","DEFAULT":[1,0.23,0.54,1]},
     {"NAME":"sky","LABEL":"Colors/Sky","TYPE":"color","DEFAULT":[0.022,0.012,0.063,1]},
@@ -67,6 +69,60 @@ float stroke(float distanceToLine, float width, float feather) {
            * width / (width + 0.45 * feather);
 }
 
+float surfaceGap(vec3 eye, vec3 ray, float depth, float t) {
+    vec3 point = eye + ray * depth;
+    return point.y - terrainHeight(point.x, point.z, t);
+}
+
+vec2 terrainInterval(float eyeHeight, float raySlope) {
+    float span = 2.85 * (0.79 + 0.28 * roughness);
+    vec2 bounds = relief * (1.57 + vec2(-span, span));
+    if (flatWidth > 0.0) {
+        bounds = vec2(min(bounds.x, flatHeight), max(bounds.y, flatHeight));
+    }
+    bounds += vec2(-0.001, 0.001);
+    if (abs(raySlope) < 0.000001) {
+        return eyeHeight >= bounds.x && eyeHeight <= bounds.y ? vec2(0.0, range) : vec2(0.0);
+    }
+    vec2 depths = (bounds - eyeHeight) / raySlope;
+    return clamp(vec2(min(depths.x, depths.y), max(depths.x, depths.y)), 0.0, range);
+}
+
+float surfaceHit(vec3 eye, vec3 ray, vec2 depths, vec2 gaps, float t) {
+    for (int i = 0; i < 5; ++i) {
+        float depth = mix(depths.x, depths.y, 0.5);
+        float gap = surfaceGap(eye, ray, depth, t);
+        if ((gap < 0.0) == (gaps.x < 0.0)) {
+            depths.x = depth;
+            gaps.x = gap;
+        } else {
+            depths.y = depth;
+            gaps.y = gap;
+        }
+    }
+    return mix(depths.x, depths.y, abs(gaps.x) / max(abs(gaps.x) + abs(gaps.y), 0.000001));
+}
+
+vec2 gridFootprint(vec3 point, vec3 ray, vec3 side, vec3 up, float depth, float t) {
+    const float stepSize = 0.004;
+    float base = terrainHeight(point.x, point.z, t);
+    vec3 normal = vec3((base - terrainHeight(point.x + stepSize, point.z, t)) / stepSize,
+                       1.0,
+                       (base - terrainHeight(point.x, point.z + stepSize, t)) / stepSize);
+    float incidence = dot(normal, ray);
+    // Scale the two ray differentials before dividing to keep grazing hits finite.
+    vec2 across = side.xz * incidence - ray.xz * dot(normal, side);
+    vec2 climb = up.xz * incidence - ray.xz * dot(normal, up);
+    return max(vec2(0.0001), depth * sqrt(across * across + climb * climb)
+                           / (focalLength * max(abs(incidence), 0.0001)));
+}
+
+float gridLine(float position, float rate, float footprint, float width, float aa) {
+    float distanceToLine = abs(fract(position * rate + 0.5) - 0.5) / (rate * footprint);
+    float resolved = 1.0 - smoothstep(0.30, 0.90, rate * footprint * aa);
+    return stroke(distanceToLine, width, aa) * resolved;
+}
+
 void main() {
     vec2 uv = isf_FragNormCoord;
     float aspect = RENDERSIZE.x / RENDERSIZE.y;
@@ -82,10 +138,12 @@ void main() {
     vec2 lens = vec2((uv.x - 0.5) * aspect, uv.y - horizon);
     lens = vec2(cos(rotation) * lens.x - sin(rotation) * lens.y,
                 sin(rotation) * lens.x + cos(rotation) * lens.y);
-    vec3 ray = focalLength * forward + lens.x * side + lens.y * up;
-    float terrainStart = cameraZ + 3.2 * t;
+    vec3 ray = forward + (lens.x * side + lens.y * up) / focalLength;
+    float travelAngle = radians(travelDirection);
+    vec2 travel = TIME * forwardSpeed * vec2(sin(travelAngle), cos(travelAngle));
+    vec3 eye = vec3(cameraX + travel.x, cameraHeight, cameraZ + travel.y);
 
-    float haze = exp(-7.0 * abs(ray.y / focalLength));
+    float haze = exp(-7.0 * abs(ray.y));
     vec3 atmosphere = sky.rgb * (0.73 + 0.27 * uv.y) + 0.30 * farLight.rgb * haze;
     vec4 background = vec4(atmosphere * sky.a, sky.a);
     vec2 sunLoc = lens - vec2((sunPosition.x - 0.5) * aspect - 0.55 * sin(heading),
@@ -108,53 +166,42 @@ void main() {
     }
 
     vec4 terrain = vec4(0.0);
-    if (ray.z > 0.025) {
-        // A ray crosses a strip where its height changes from above the surface to
-        // below it. Use that intersection for both directions of the same mesh.
-        float horizontal = ray.x / ray.z;
-        float vertical = ray.y / ray.z;
-        float nearPlane = max(0.13, cameraHeight * focalLength / (horizon + 0.21
-                         + max(0.0, -forward.y) * focalLength + 0.70 * aspect * abs(sin(rotation))));
-        float priorDepth = nearPlane;
-        float priorHeight = cameraHeight + nearPlane * vertical
-                          - terrainHeight(cameraX + nearPlane * horizontal, terrainStart + nearPlane, t);
-        float count = float(layers - 1);
-        for (int i = 1; i < 96; ++i) {
-            if (i >= layers) break;
-            float slice = 1.0 - float(i) / count;
-            float depth = 1.0 / mix(1.0 / range, 1.0 / nearPlane, pow(slice, perspective));
-            float height = cameraHeight + depth * vertical
-                         - terrainHeight(cameraX + depth * horizontal, terrainStart + depth, t);
-            if ((priorHeight >= 0.0 && height < 0.0) || (i == 1 && priorHeight < 0.0 && height <= 0.0)) {
-                float phaseInStrip = clamp(priorHeight / max(priorHeight - height, 0.00001), 0.0, 1.0);
-                float hit = mix(priorDepth, depth, phaseInStrip);
-                float projected = focalLength * ray.z / hit;
-                float x = cameraX + hit * horizontal;
-                float aa = pixel + circleOfConfusion(hit);
-                float width = lineWidth * mix(0.73, 1.26, slice);
-                float distanceToRidge = min(abs(priorHeight) / priorDepth, abs(height) / depth)
-                                      * focalLength * ray.z;
-                float ridge = stroke(distanceToRidge, width, aa);
-                float halo = exp(-distanceToRidge / (3.4 * width + aa)) * width / (width + aa);
-                float wire = 0.0;
-                if (crosswires > 0) {
-                    float rate = float(crosswires) * 0.26;
-                    float wireDistance = abs(fract(x * rate + 0.5) - 0.5) * projected / rate;
-                    float resolved = 1.0 - smoothstep(0.30, 0.90, rate * aa / max(projected, 0.0001));
-                    wire = stroke(wireDistance, wireWidth, aa) * resolved;
-                }
-
-                vec4 light = mix(nearLight, farLight, smoothstep(1.6, 25.0, hit));
-                float fog = exp(-1.5 * hit / range);
-                vec3 face = mix(sky.rgb * 0.32, light.rgb * 0.12, 0.48 + 0.28 * haze);
-                vec3 rgb = mix(atmosphere * 0.75, face, fog)
-                         + light.rgb * fog * (0.93 * ridge + wireGain * wire + 0.59 * glow * halo);
-                terrain += vec4(clamp(rgb, 0.0, 1.0), 1.0) * (light.a * (1.0 - terrain.a));
-                if (terrain.a >= 1.0) break;
+    float ridgeRate = 2.4 * perspective * float(layers - 1) / range;
+    vec2 interval = terrainInterval(eye.y, ray.y);
+    float priorDepth = interval.x;
+    float priorGap = surfaceGap(eye, ray, priorDepth, t);
+    // Trace from the first possible hit and shade only actual crossings, including
+    // exits through the underside. The grid stays fixed in world coordinates.
+    for (int i = 1; i <= 96 && interval.x < interval.y; ++i) {
+        float fraction = float(i) / 96.0;
+        float depth = mix(interval.x, interval.y, fraction * mix(0.045, 1.0, fraction * fraction));
+        float gap = surfaceGap(eye, ray, depth, t);
+        if ((priorGap < 0.0) != (gap < 0.0)) {
+            float hit = surfaceHit(eye, ray, vec2(priorDepth, depth), vec2(priorGap, gap), t);
+            vec3 point = eye + ray * hit;
+            vec2 footprint = gridFootprint(point, ray, side, up, hit, t);
+            float aa = pixel + circleOfConfusion(hit);
+            float width = lineWidth * mix(1.26, 0.73, hit / range);
+            float ridgeFrequency = ridgeRate * footprint.y;
+            float ridgeDistance = abs(fract(point.z * ridgeRate + 0.5) - 0.5) / ridgeFrequency;
+            float ridgeResolved = 1.0 - smoothstep(0.30, 0.90, ridgeFrequency * aa);
+            float ridge = stroke(ridgeDistance, width, aa) * ridgeResolved;
+            float halo = exp(-ridgeDistance / (3.4 * width + aa)) * width / (width + aa) * ridgeResolved;
+            float wire = 0.0;
+            if (crosswires > 0) {
+                wire = gridLine(point.x, float(crosswires) * 0.26, footprint.x, wireWidth, aa);
             }
-            priorDepth = depth;
-            priorHeight = height;
+
+            vec4 light = mix(nearLight, farLight, smoothstep(1.6, 25.0, hit));
+            float fog = exp(-1.5 * hit / range);
+            vec3 face = mix(sky.rgb * 0.32, light.rgb * 0.12, 0.48 + 0.28 * haze);
+            vec3 rgb = mix(atmosphere * 0.75, face, fog)
+                     + light.rgb * fog * (0.93 * ridge + wireGain * wire + 0.59 * glow * halo);
+            terrain += vec4(clamp(rgb, 0.0, 1.0), 1.0) * (light.a * (1.0 - terrain.a));
+            if (terrain.a >= 1.0) break;
         }
+        priorDepth = depth;
+        priorGap = gap;
     }
     vec4 composite = terrain + background * (1.0 - terrain.a);
     gl_FragColor = vec4(clamp(composite.rgb / max(composite.a, 0.00001), 0.0, 1.0), composite.a);
