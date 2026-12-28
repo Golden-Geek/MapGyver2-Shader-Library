@@ -76,9 +76,26 @@ On most generators with a **Phase** control, set **Motion / Speed** to zero to h
 Adjust **Phase** to choose a still or animate it from the timeline.
 
 In **Contour Range**, set **Travel Speed** and **Evolution Speed** to zero to hold both the camera
-and terrain. In **Cellular Reliquary**, enable **Cracked Ceramic** for bright walls and pigment
-in the wells. In **Signal Erosion**, set **Tear Strength** to zero for a continuous color smear
-and use **Direction** to rotate the flow.
+and terrain.
+
+- In **Pulse Shell**, adjust **Fold Rate**, **Spin Rate**, and **Color Rate** independently. **Lobes**
+  sets the shape of the silhouette, and **Surface Pleats** bends the dot lattice. **Columns** and
+  **Rows** accept any positive integer the host supports, with subpixel dots blending into a
+  continuous tone at very high densities.
+- In **Cellular Reliquary**, **Warp Evolution** animates the field and **Cell Drift** animates the
+  individual cells. Adjust **Warp / Scale** and **Detail** for broad distortion or fine variation.
+  Enable **Cracked Ceramic** for bright walls and pigment in the wells.
+- In **Filament Fold**, **Solid Fill** fills the gaps between strands and **Shadows** and **Sheen**
+  shape the lit surface. For broad pleats, use one ribbon with **Ribbon Width** around 2.4,
+  **Fullness** around 0.7, and **Solid Fill** set to 1. Bend, twist, color, flow, and noise
+  evolution have separate controls.
+- In **Signal Erosion**, **Tear Strength** ranges from 0 to 3. The lower end gives small local
+  distortions, and the upper end exposes displaced fragments, color fringes, and dropouts.
+  **Tear Scale** sets the size in screen space, independent of **Field / Scale**.
+- In **Voxel Descent**, use **Travel Heading** and **Travel Elevation** to aim the camera's
+  movement. Camera yaw, pitch, and roll set where it looks. **Spin Speed** is independent of
+  camera travel, so set both speeds to zero to hold the scene. **Near Fade** sets how soon
+  cubes soften near the camera. **Metallic**, **Roughness**, and **Brushing** shape reflections.
 
 **Noise Field** starts with five layers of opaque grayscale simplex noise that slowly evolves
 in place. Bind it under **Textures** on another shader and sample the RGB channels for a mask
