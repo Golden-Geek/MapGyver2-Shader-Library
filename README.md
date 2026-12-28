@@ -15,6 +15,7 @@ Use any Picture, Video, Shared Texture, or rendered Media channel as an input.
 | Patterns | Checker Drift | Moving checker tiles with adjustable grout and angle |
 | Patterns | Desert Highway | A winding road through sand, mesas, and saguaros beneath a striped sunset |
 | Patterns | Dot Lattice | A traveling size wave across a dot grid |
+| Patterns | Filament Fold | Fine light strands folding into braided ribbons |
 | Patterns | Halftone Signal | Monochrome dot-screen waves with an inverted disc |
 | Patterns | Ink Interference | Black-and-white curved-line interference and crosshatching |
 | Patterns | Iso Kinetics | Isometric tiles with traveling face insets |
@@ -24,18 +25,24 @@ Use any Picture, Video, Shared Texture, or rendered Media channel as an input.
 | Patterns | Prism Shards | Faceted glass bends around a movable light |
 | Patterns | Prism Tiles | Triangles with independently cycling colors |
 | Patterns | Prism Vault | A polygon tunnel with beveled ribs and twisting light rails |
+| Patterns | Pulse Shell | A breathing, twisting shell made from incandescent dots |
 | Patterns | Ribbon Terrain | Two-sided wireframe hills with a configurable flat center and steerable fly-through |
 | Patterns | Spectral Bloom | Twisting neon petals and nested bands |
 | Patterns | Stripe Loom | Traveling adjustable stripes, also usable as an alpha mask |
 | Patterns | Velvet Magnets | Magnetic threads weave around two movable poles |
+| Patterns | Voxel Descent | A fly-through of beveled cubes with a metallic inlay |
 | Organic | Caustic Weave | Intersecting refracted light filaments |
+| Organic | Cellular Reliquary | Rounded cells with glossy gel or a cracked ceramic finish |
 | Organic | Contour Flow | Moving topographic lines and a tinted underlay |
 | Organic | Contour Plexus | A noisy, steerable network with optional texture influence |
+| Organic | Contour Range | Sculpted terrain traced by glowing elevation lines |
 | Organic | Drift Clouds | Soft layered noise with variable detail and contrast |
 | Organic | Liquid Alloy | Steer merging metallic drops and shape their orbit, film, and reflections |
 | Organic | Mycelium Run | An organic worm tunnel with bending folds and luminous veins |
 | Organic | Noise Field | Grayscale fractal noise for shader inputs, with optional motion, distortion, and color |
 | Organic | Ripple Glass | Two interactive wave sources refract the liquid surface |
+| Organic | Signal Erosion | Color clouds dragged into directional smears, dropouts, and stepped tears |
+| Organic | Spectral Lacquer | Rippling chrome with iridescent rims and reflected strip lights |
 | Organic | Vortex Dye | Moving eddies that stretch dye into marbled filaments |
 | Organic | Wave Tank | Damped ripple interference with adjustable surface lighting |
 
@@ -67,6 +74,11 @@ selects the combined output (0), source (1), optical flow (2), or particles and 
 
 On most generators with a **Phase** control, set **Motion / Speed** to zero to hold the pattern.
 Adjust **Phase** to choose a still or animate it from the timeline.
+
+In **Contour Range**, set **Travel Speed** and **Evolution Speed** to zero to hold both the camera
+and terrain. In **Cellular Reliquary**, enable **Cracked Ceramic** for bright walls and pigment
+in the wells. In **Signal Erosion**, set **Tear Strength** to zero for a continuous color smear
+and use **Direction** to rotate the flow.
 
 **Noise Field** starts with five layers of opaque grayscale simplex noise that slowly evolves
 in place. Bind it under **Textures** on another shader and sample the RGB channels for a mask
