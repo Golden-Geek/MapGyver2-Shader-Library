@@ -3,7 +3,7 @@
   "CREDIT": "Golden Geek",
   "LABEL": "Ribbon Terrain",
   "CATEGORIES": ["Patterns"],
-  "DESCRIPTION": "Fly through two-sided wireframe hills with a configurable flat center and independently colored crosswires. Set travel and wave motion independently, steer the camera, and soften depth with focus.",
+  "DESCRIPTION": "Fly through two-sided wireframe hills with a configurable flat center and separate foreground and horizon colors for the crosswires. Set travel and wave motion independently, steer the camera, and soften depth with focus.",
   "INPUTS": [
     {"NAME":"layers","LABEL":"Terrain/Ridges","TYPE":"long","DEFAULT":30,"MIN":2,"MAX":256},
     {"NAME":"relief","LABEL":"Terrain/Relief","TYPE":"float","DEFAULT":0.22,"MIN":0,"MAX":4},
@@ -42,6 +42,7 @@
     {"NAME":"nearLight","LABEL":"Colors/Foreground","TYPE":"color","DEFAULT":[0.18,0.87,1,1]},
     {"NAME":"farLight","LABEL":"Colors/Horizon","TYPE":"color","DEFAULT":[1,0.23,0.54,1]},
     {"NAME":"wireTint","LABEL":"Colors/Wire Color","TYPE":"color","DEFAULT":[0.18,0.87,1,1]},
+    {"NAME":"wireHorizonTint","LABEL":"Colors/Wire Horizon Color","TYPE":"color","DEFAULT":[0.37,0.38,0.93,1]},
     {"NAME":"sky","LABEL":"Colors/Sky","TYPE":"color","DEFAULT":[0.022,0.012,0.063,1]},
     {"NAME":"pointerPosition","LABEL":"Interaction/Pointer Position","TYPE":"point2D","DEFAULT":[0.5,0.5],"MIN":[0,0],"MAX":[1,1]},
     {"NAME":"steering","LABEL":"Interaction/Steering Amount","TYPE":"float","DEFAULT":0.68,"MIN":0,"MAX":3}
@@ -192,16 +193,22 @@ void main() {
             float ridgeResolved = 1.0 - smoothstep(0.30, 0.90, ridgeFrequency * aa);
             float ridge = stroke(ridgeDistance, width, aa) * ridgeResolved;
             float halo = exp(-ridgeDistance / (3.4 * width + aa)) * width / (width + aa) * ridgeResolved;
-            vec4 light = mix(nearLight, farLight, smoothstep(1.6, 25.0, hit));
+            float horizonBlend = smoothstep(1.6, 25.0, hit);
+            vec4 light = mix(nearLight, farLight, horizonBlend);
             float fog = exp(-1.5 * hit / range);
             vec3 face = mix(sky.rgb * 0.32, light.rgb * 0.12, 0.48 + 0.28 * haze);
             vec3 rgb = mix(atmosphere * 0.75, face, fog)
                      + light.rgb * fog * (0.93 * ridge + 0.59 * glow * halo);
             vec4 surface = vec4(clamp(rgb, 0.0, 1.0) * light.a, light.a);
-            if (crosswires > 0 && wireGain > 0.0 && wireWidth > 0.0 && wireTint.a > 0.0) {
+            if (crosswires > 0 && wireGain > 0.0 && wireWidth > 0.0 &&
+                (wireTint.a > 0.0 || wireHorizonTint.a > 0.0)) {
                 float wire = gridLine(point.x, float(crosswires) * 0.26, footprint.x, wireWidth, aa);
-                float wireAlpha = wireTint.a * clamp(wireGain * wire * fog, 0.0, 1.0);
-                surface = mix(surface, vec4(wireTint.rgb, 1.0), wireAlpha);
+                vec4 wireNear = vec4(wireTint.rgb * wireTint.a, wireTint.a);
+                vec4 wireFar = vec4(wireHorizonTint.rgb * wireHorizonTint.a, wireHorizonTint.a);
+                // Apply distance and horizon opacity after the local brightness saturates.
+                float fade = fog * mix(1.0, farLight.a, horizonBlend);
+                vec4 wireInk = mix(wireNear, wireFar, horizonBlend) * (clamp(wireGain * wire, 0.0, 1.0) * fade);
+                surface = wireInk + surface * (1.0 - wireInk.a);
             }
             terrain += surface * (1.0 - terrain.a);
             if (terrain.a >= 1.0) break;
